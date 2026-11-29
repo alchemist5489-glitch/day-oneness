@@ -211,10 +211,12 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .choice.thought .ico{background:var(--thought-soft);color:var(--thought)}
 :root{--ate:color-mix(in srgb,#c2661c 78%,var(--fg));--ate-soft:color-mix(in srgb,#e0892f 16%,var(--surface))}
 .choice.ate .ico{background:var(--ate-soft);color:var(--ate)}
-.choice.ate{grid-column:1/-1}
 .chip.ate{background:var(--ate-soft);color:var(--ate)}
-.card.ate-card .card-head{margin-bottom:2px}
-.card.ate-card p{font-weight:500;color:var(--fg)}
+:root{--bought:color-mix(in srgb,#2f7f8f 80%,var(--fg));--bought-soft:color-mix(in srgb,#3a95a8 15%,var(--surface))}
+.choice.bought .ico{background:var(--bought-soft);color:var(--bought)}
+.chip.bought{background:var(--bought-soft);color:var(--bought)}
+.card.snap-card .card-head{margin-bottom:2px}
+.card.snap-card p{font-weight:500;color:var(--fg)}
 .choice.wide{grid-column:1/-1}
 .group-label{margin:14px 0 6px;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
 .ev-detail{padding:4px 0 14px}
@@ -854,6 +856,7 @@ const ICONS={
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   moon:'<path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/>',
   habit:'<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M8.5 12l2.6 2.6L20 5.5"/>',
+  bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   meal:'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M3 20h18"/><path d="M9 8c0-1.5 1.2-1.5 1.2-3M13 8c0-1.5 1.2-1.5 1.2-3"/>',
   bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
   chevL:'<path d="M15 6l-6 6 6 6"/>', chevR:'<path d="M9 6l6 6-6 6"/>',
@@ -874,13 +877,15 @@ const CATS=[
 ];
 const catById=id=>CATS.find(c=>c.id===id);
 const KINDS={
-  read:{label:'読んだ',icon:'novel',cls:'read',sub:'漫画・小説・新書・雑誌'},
-  watched:{label:'観た',icon:'movie',cls:'watch',sub:'映画・ドラマ・アニメ・動画'},
   done:{label:'やれたこと',icon:'check',cls:'done',sub:'できたことを一行で'},
   thought:{label:'思ったこと',icon:'bulb',cls:'thought',sub:'感じたことを一行で'},
-  ate:{label:'食べたもの',icon:'meal',cls:'ate',sub:'料理や食事を、一言と写真で'}
+  read:{label:'読んだ',icon:'novel',cls:'read',sub:'漫画・小説・新書・雑誌'},
+  watched:{label:'観た',icon:'movie',cls:'watch',sub:'映画・ドラマ・アニメ・動画'},
+  ate:{label:'食べたもの',icon:'meal',cls:'ate',sub:'料理や食事を、一言と写真で',ph:'例：駅前の定食屋で唐揚げ定食。衣がさくさくだった。'},
+  bought:{label:'買ったもの',icon:'bag',cls:'bought',sub:'買った物を、一言と写真で',ph:'例：前から欲しかったマグカップ。'}
 };
-const hasPhotoField=k=>isMedia(k)||k==='ate';
+const isSnap=k=>k==='ate'||k==='bought';
+const hasPhotoField=k=>isMedia(k)||isSnap(k);
 const isMedia=k=>k==='read'||k==='watched';
 
 /* ---------- 保存（IndexedDB） ---------- */
@@ -1054,13 +1059,13 @@ function renderSchedule(){
 }
 
 function renderRecords(){
-  const all=entriesOn(state.date),cards=all.filter(e=>isMedia(e.kind)),ate=all.filter(e=>e.kind==='ate'),done=all.filter(e=>e.kind==='done'),th=all.filter(e=>e.kind==='thought');
-  if(!all.length){$('#records').innerHTML=`<p class="empty">まだ記録はありません。読んだもの、観たもの、食べたもの、やれたことを残しておけます。</p>`;return}
+  const all=entriesOn(state.date),cards=all.filter(e=>isMedia(e.kind)),ate=all.filter(e=>isSnap(e.kind)).sort((a,b)=>(a.kind===b.kind?0:a.kind==='ate'?-1:1)),done=all.filter(e=>e.kind==='done'),th=all.filter(e=>e.kind==='thought');
+  if(!all.length){$('#records').innerHTML=`<p class="empty">まだ記録はありません。読んだもの、観たもの、食べたもの、買ったもの、やれたことを残しておけます。</p>`;return}
   let h='';
   if(cards.length)h+=`<div class="records">${cards.map(e=>{const c=catById(e.categoryId)||CATS[0],k=KINDS[e.kind],p=e.photoId&&state.photos.get(e.photoId);
     return `<div class="card" role="button" tabindex="0" data-entry="${e.id}"><div class="card-head"><span class="chip ${k.cls}">${icon(c.icon)}${esc(c.name)}</span><h3>${esc(e.title)}</h3>${numText(e)?`<span class="num-tag num">${numText(e)}</span>`:''}</div>${e.body?`<p>${esc(e.body)}</p>`:''}${p?`<span class="thumb"><img src="${p.thumb}" alt="添付写真"></span>`:''}</div>`}).join('')}</div>`;
   if(ate.length)h+=`<div class="records"${cards.length?' style="margin-top:12px"':''}>${ate.map(e=>{const p=e.photoId&&state.photos.get(e.photoId);
-    return `<div class="card ate-card" role="button" tabindex="0" data-entry="${e.id}"><div class="card-head"><span class="chip ate">${icon('meal')}食べたもの</span></div>${e.body?`<p>${esc(e.body)}</p>`:''}${p?`<span class="thumb"><img src="${p.thumb}" alt="食べたものの写真"></span>`:''}</div>`}).join('')}</div>`;
+    return `<div class="card snap-card" role="button" tabindex="0" data-entry="${e.id}"><div class="card-head"><span class="chip ${KINDS[e.kind].cls}">${icon(KINDS[e.kind].icon)}${KINDS[e.kind].label}</span></div>${e.body?`<p>${esc(e.body)}</p>`:''}${p?`<span class="thumb"><img src="${p.thumb}" alt="${KINDS[e.kind].label}の写真"></span>`:''}</div>`}).join('')}</div>`;
   const grp=(arr,kind)=>arr.length?`<section class="note-group ${KINDS[kind].cls}"><span class="chip ${KINDS[kind].cls}">${KINDS[kind].label}</span><ul>${arr.map(e=>`<li><button type="button" data-entry="${e.id}">${esc(e.body)}</button></li>`).join('')}</ul></section>`:'';
   if(done.length||th.length){if(cards.length||ate.length)h+='<div class="section-sep"></div>';h+=`<div class="notes${done.length&&th.length?' two':''}">${grp(done,'done')}${grp(th,'thought')}</div>`}
   $('#records').innerHTML=h;
@@ -1178,7 +1183,7 @@ function openEntryForm(kind,entry,pre={}){
     <div class="field-label" id="f-numrow" hidden><span><span id="f-numlbl"></span>（任意）</span><div class="num-row"><input id="f-n1" type="number" inputmode="numeric" min="1" step="1" value="${e.numFrom||''}" aria-label="開始"><span>〜</span><input id="f-n2" type="number" inputmode="numeric" min="1" step="1" value="${e.numTo||''}" aria-label="終わり（任意）"><span id="f-unit"></span></div><p class="hint" style="margin:0;font-weight:400">1つだけなら左側だけ入れてください。</p></div>
     <label>一言<textarea id="f-body" rows="3" placeholder="印象に残ったことなど">${esc(e.body)}</textarea></label>
     <div class="photo-field"><span class="field-label">写真</span><div class="photo-prev" id="f-prev"></div><div class="photo-btns"><label class="btn-ghost" style="flex-direction:row;color:var(--fg);font-size:.9rem">${icon('photo')}<span id="f-photo-lbl">写真を選ぶ</span><input type="file" id="f-photo" accept="image/*" hidden></label><button type="button" class="btn-ghost" id="f-photo-rm" hidden>外す</button></div></div>`
-    :kind==='ate'?`<label>食べたもの<textarea id="f-body" rows="3" placeholder="例：駅前の定食屋で唐揚げ定食。衣がさくさくだった。">${esc(e.body)}</textarea></label>
+    :isSnap(kind)?`<label>${k.label}<textarea id="f-body" rows="3" placeholder="${k.ph}">${esc(e.body)}</textarea></label>
     <div class="photo-field"><span class="field-label">写真</span><div class="photo-prev" id="f-prev"></div><div class="photo-btns"><label class="btn-ghost" style="flex-direction:row;color:var(--fg);font-size:.9rem">${icon('photo')}<span id="f-photo-lbl">写真を選ぶ</span><input type="file" id="f-photo" accept="image/*" hidden></label><button type="button" class="btn-ghost" id="f-photo-rm" hidden>外す</button></div></div>`
     :`<label>${k.label}<textarea id="f-body" rows="3" placeholder="${kind==='done'?'例：机の上を片づけた。':'例：夜に少し余裕があると、本を開きやすい。'}">${esc(e.body)}</textarea></label>`;
   openSheet(`${k.label}を${entry?'編集':'記録'}`,`<form class="form" id="enForm" novalidate>
@@ -1198,8 +1203,8 @@ function openEntryForm(kind,entry,pre={}){
     $('#enForm',s).onsubmit=x=>{x.preventDefault();
       const bodyTxt=$('#f-body',s).value.trim(),title=media?$('#f-title',s).value.trim():'';
       if(media&&!title){$('#f-title',s).focus();toast('タイトルを入れてください');return}
-      if(kind==='ate'&&!bodyTxt&&!photo){$('#f-body',s).focus();toast('一言か写真を入れてください');return}
-      if(!media&&kind!=='ate'&&!bodyTxt){$('#f-body',s).focus();toast('内容を入れてください');return}
+      if(isSnap(kind)&&!bodyTxt&&!photo){$('#f-body',s).focus();toast('一言か写真を入れてください');return}
+      if(!media&&!isSnap(kind)&&!bodyTxt){$('#f-body',s).focus();toast('内容を入れてください');return}
       e.date=$('#f-date',s).value||state.date;e.body=bodyTxt;e.title=title;delete e.sample;
       if(media){const c=$('input[name=cat]:checked',s);e.categoryId=c?c.value:cats[0].id;
         const cc=catById(e.categoryId),p=v=>{const n=parseInt(v,10);return n>0?n:null};
