@@ -288,6 +288,18 @@ html.has-bgimg .bottom-ui{background:none}
 .hb-cap{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 6px}
 .hb-today{margin-right:auto;font-size:.78rem;font-weight:700;color:var(--accent);padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .hb-list{display:flex;flex-direction:column}
+.hb-sec+.hb-sec{margin-top:10px;padding-top:12px;border-top:2px solid var(--line)}
+.hb-sech{display:flex;align-items:baseline;gap:8px;margin:4px 0 6px}
+.hb-sech h3{margin:0;font-size:1rem;font-weight:700;font-family:var(--font-head)}
+.hb-sech small{color:var(--muted);font-size:.76rem;font-weight:500}
+.hb-secadd{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:.8rem;font-weight:700;color:var(--accent);padding:4px 2px}
+.hb-secadd .ic{width:15px;height:15px}
+.hb-empty{padding:10px 2px 12px!important;font-size:.86rem}
+.hb-btn.hb-btn-sub{min-width:0;width:42px;padding:0;display:inline-grid;place-items:center;color:var(--muted)}
+.hb-btn-sub .ic{width:17px;height:17px}
+.hb-sum{font-size:.84rem;font-weight:700;color:var(--muted)}
+.hb-top .num small{font-size:.72rem;font-weight:700;color:var(--muted);margin-right:1px}
+#hf-urow.one{grid-template-columns:1fr}
 .hb-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
 .hb-list .hb-row:first-child{border-top:0;padding-top:6px}
 .hb-icbtn{display:block;border-radius:16px}
@@ -1842,8 +1854,9 @@ function habRange(){
   const f=parse(addDays(ymd(a),-a.getDay())),t=parse(addDays(ymd(f),6));
   return{from:ymd(f),to:ymd(t),days:7,label:`${f.getMonth()+1}/${f.getDate()}〜${t.getMonth()+1}/${t.getDate()}`};
 }
+const isOngo=h=>h.list==='ongoing';
 function habTarget(h,r){
-  const base=+h.target||0;if(!base)return 0;
+  const base=isOngo(h)||h.period==='none'?0:(+h.target||0);if(!base)return 0;
   if(state.habView==='month')return h.period==='month'?base:Math.max(1,Math.round(base*r.days/7));
   if(h.period==='month'){const a=parse(r.from),dim=new Date(a.getFullYear(),a.getMonth()+1,0).getDate();return Math.max(1,Math.round(base*7/dim))}
   return base;
@@ -1858,20 +1871,28 @@ function renderHabits(){
     <div class="hb-nav"><button type="button" class="icon-btn" data-hnav="-1" aria-label="前へ">${icon('chevL')}</button><span class="num">${r.label}</span><button type="button" class="icon-btn" data-hnav="1" aria-label="次へ">${icon('chevR')}</button></div></div>
     <p class="hb-cap">${isCur?'':`<button type="button" class="hb-today" data-hnav="0">${mon?'今月':'今週'}へ戻る</button>`}<span>${isCur?(mon?'今月の進捗':'今週の進捗'):'この期間の進捗'}</span></p>`;
   if(list.some(x=>x.sample))h+=`<div class="notice"><span>サンプルの日課を表示しています。</span><button type="button" data-clear-samples>サンプルを消す</button></div>`;
-  if(!list.length){el.innerHTML=h+`<p class="empty">日課はまだありません。「習慣を追加」から作れます。</p></div></div>`;return}
-  h+=`<div class="hb-list">`+list.map(x=>{
-    const logs=habLogs(x,r.from,r.to),v=habVal(x,logs),tg=habTarget(x,r),pct=tg?Math.min(100,v/tg*100):Math.min(100,v*10),unit=esc(x.unit||HAB_KINDS[x.kind].unit);
+  const pl=isCur?(mon?'今月':'今週'):(mon?'この月':'この週');
+  const row=x=>{
+    const on=isOngo(x),logs=habLogs(x,r.from,r.to),v=habVal(x,logs),tg=habTarget(x,r),pct=tg?Math.min(100,v/tg*100):Math.min(100,v*10),unit=esc(x.unit||HAB_KINDS[x.kind].unit);
     const doneToday=x.kind==='check'&&state.habitLogs.some(l=>alive(l)&&l.habitId===x.id&&l.date===t);
-    const btn=x.kind==='check'?(doneToday?`<button type="button" class="hb-btn is-done" data-hact="${x.id}">✓ 記録済み</button>`:`<button type="button" class="hb-btn" data-hact="${x.id}">記録する</button>`):x.kind==='count'?`<button type="button" class="hb-btn" data-hact="${x.id}">＋1${unit}</button>`:`<button type="button" class="hb-btn" data-hact="${x.id}">記録する</button>`;
+    const btn=on?`<button type="button" class="hb-btn hb-btn-sub" data-hnum="${x.id}" aria-label="数を入れて記録">${icon('edit')}</button><button type="button" class="hb-btn" data-hact="${x.id}">＋1${unit}</button>`:x.kind==='check'?(doneToday?`<button type="button" class="hb-btn is-done" data-hact="${x.id}">✓ 記録済み</button>`:`<button type="button" class="hb-btn" data-hact="${x.id}">記録する</button>`):x.kind==='count'?`<button type="button" class="hb-btn" data-hact="${x.id}">＋1${unit}</button>`:`<button type="button" class="hb-btn" data-hact="${x.id}">記録する</button>`;
     let grid='';
     if(mon){const byDay=new Set(logs.map(l=>l.date));let g='';const lead=parse(r.from).getDay();for(let i=0;i<lead;i++)g+='<i class="e"></i>';for(let d=1;d<=r.days;d++){const s=`${r.from.slice(0,8)}${pad(d)}`;g+=`<i class="${byDay.has(s)?'on':''}${s===t?' td':''}"></i>`}grid=`<div class="hb-grid" aria-hidden="true">${g}</div>`}
-    return `<div class="hb-row" style="--hc:${hcol(x.color)}"><button type="button" class="hb-icbtn" data-hab="${x.id}" aria-label="${esc(x.name)}の記録を見る">${habIcon(x)}</button>
-      <div class="hb-body"><button type="button" class="hb-top" data-hab="${x.id}"><b>${esc(x.name)}</b><span class="num">${fmtNum(v)}${tg?`/${tg}`:''}${unit}</span></button>
-      <span class="hb-prog" role="img" aria-label="${tg?'目標の'+Math.round(pct)+'%':''}"><i style="width:${pct}%"></i></span><div class="hb-act">${grid}${btn}</div></div></div>`}).join('')+`</div></div></div>`;
+    const total=on?habVal(x,state.habitLogs.filter(l=>alive(l)&&l.habitId===x.id)):0;
+    const top=on?`<span class="num"><small>累計</small> ${fmtNum(total)}${unit}</span>`:`<span class="num">${fmtNum(v)}${tg?`/${tg}`:''}${unit}</span>`;
+    const mid=on?`<span class="hb-sum num">${pl} ${v?'+'+fmtNum(v)+unit:'まだ記録なし'}</span>`:!tg?`<span class="hb-sum">目標なし</span>`:`<span class="hb-prog" role="img" aria-label="${tg?'目標の'+Math.round(pct)+'%':''}"><i style="width:${pct}%"></i></span>`;
+    return `<div class="hb-row${on?' is-ongo':''}" style="--hc:${hcol(x.color)}"><button type="button" class="hb-icbtn" data-hab="${x.id}" aria-label="${esc(x.name)}の記録を見る">${habIcon(x)}</button>
+      <div class="hb-body"><button type="button" class="hb-top" data-hab="${x.id}"><b>${esc(x.name)}</b>${top}</button>
+      ${mid}<div class="hb-act">${grid}${btn}</div></div></div>`};
+  const sec=(key,title,sub,empty)=>{const arr=list.filter(x=>(isOngo(x)?'ongoing':'routine')===key);
+    return `<section class="hb-sec"><div class="hb-sech"><h3>${title}</h3><small>${sub}</small><button type="button" class="hb-secadd" data-hadd="${key}" aria-label="${title}に追加">${icon('plus')}追加</button></div>
+      ${arr.length?`<div class="hb-list">${arr.map(row).join('')}</div>`:`<p class="empty hb-empty">${empty}</p>`}</section>`};
+  h+=sec('routine','日課リスト','目標に向けて',`日課はまだありません。「追加」から作れます。`)+sec('ongoing','継続リスト','やった分だけ積み上げ',`継続中のものはまだありません。ドラマやゲーム、長く続けている作業などを追加できます。`)+`</div></div>`;
   el.innerHTML=h;
 }
 function habAct(id){
   const x=state.habits.find(h=>h.id===id);if(!x)return;const t=today(),unit=x.unit||HAB_KINDS[x.kind].unit;
+  if(isOngo(x)){addHabLog(x,t,1);renderHabits();toast(`「${x.name}」＋1${unit}`);return}
   if(x.kind==='check'){const l=state.habitLogs.find(l=>alive(l)&&l.habitId===x.id&&l.date===t);
     if(l){softDelete(state.habitLogs,'habitLogs',l.id);renderHabits();renderSchedule();toast(`今日の「${x.name}」を取り消しました`);return}
     addHabLog(x,t,1);renderHabits();toast(`「${x.name}」を記録しました`);return}
@@ -1889,9 +1910,9 @@ function openHabAmount(x,date,pre,extra,after){
 function openHabDetail(id){
   const x=state.habits.find(h=>h.id===id);if(!x)return;const r=habRange(),unit=x.unit||HAB_KINDS[x.kind].unit;
   const logs=habLogs(x,r.from,r.to).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:String(b.createdAt).localeCompare(String(a.createdAt)));
-  const k=HAB_KINDS[x.kind],tgt=x.target?`${x.period==='month'?'1か月':'1週間'}に${x.target}${esc(unit)}`:'目標なし';
+  const k=HAB_KINDS[x.kind],tgt=isOngo(x)?`継続リスト・累計 ${fmtNum(habVal(x,state.habitLogs.filter(l=>alive(l)&&l.habitId===x.id)))}${esc(unit)}`:x.target?`${x.period==='month'?'1か月':'1週間'}に${x.target}${esc(unit)}`:'目標なし';
   const hevs=state.events.filter(e=>alive(e)&&e.fromHabitId===x.id&&e.date>=today()).sort((a,b)=>`${a.date}${a.time}`<`${b.date}${b.time}`?-1:1).slice(0,5);
-  openSheet(esc(x.name),`<div class="hb-dhead">${habIcon(x)}<div><b>${esc(x.name)}</b><small>${k.label}で記録・${tgt}</small></div></div>
+  openSheet(esc(x.name),`<div class="hb-dhead">${habIcon(x)}<div><b>${esc(x.name)}</b><small>${isOngo(x)?tgt:`${k.label}で記録・${tgt}`}</small></div></div>
     <p class="group-label" style="margin-top:4px">${r.label}の記録</p>
     <div class="hb-logs">${logs.length?logs.map(l=>{const d=parse(l.date);const ev=l.fromEventId&&state.events.find(e=>e.id===l.fromEventId);return `<div class="hb-log"><span class="num">${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）</span><span>${x.kind==='check'?'やった':fmtNum(+l.amount)+esc(unit)}${ev?`<small>予定「${esc(ev.title)}」から</small>`:''}</span><button type="button" class="btn-danger hb-del" data-ldel="${l.id}">取り消す</button></div>`}).join(''):'<p class="empty" style="padding:8px 4px">この期間の記録はありません。</p>'}</div>
     ${hevs.length?`<p class="group-label">これからの予定</p><div class="todo-evs" style="margin-bottom:0">${hevs.map(e=>`<button type="button" data-goev="${e.id}"><span class="num">${mdw(e.date)}　${e.time?e.time+(e.endTime?'〜'+endLabel(e):''):'終日'}</span>${icon('chevR')}</button>`).join('')}</div>`:''}
@@ -1933,18 +1954,20 @@ function mountCrop(box,getIm,c,onEnd){
   box.addEventListener('wheel',e=>{e.preventDefault();if(!getIm())return;const[x,y]=rel(e);zoomTo(c.z*(e.deltaY<0?1.1:1/1.1),x,y);clearTimeout(box._wt);box._wt=setTimeout(()=>onEnd&&onEnd(),250)},{passive:false});
   draw();return draw;
 }
-function openHabitForm(src){
-  const isNew=!src,x=src?{...src}:{id:uid(),name:'',iconType:'preset',icon:'gym',image:null,color:'green',kind:'count',unit:'回',target:3,period:'week',order:Date.now()};
-  openSheet(isNew?'日課を追加':'日課を編集',`<form class="form" id="hbForm" novalidate>
+function openHabitForm(src,listKey){
+  const isNew=!src,x=src?{...src}:{id:uid(),name:'',iconType:'preset',icon:listKey==='ongoing'?'film':'gym',image:null,color:'green',kind:'count',unit:listKey==='ongoing'?'話':'回',target:listKey==='ongoing'?0:3,period:'week',list:listKey==='ongoing'?'ongoing':'routine',order:Date.now()};
+  if(!x.list)x.list='routine';
+  openSheet(isNew?'習慣を追加':'習慣を編集',`<form class="form" id="hbForm" novalidate>
+    <div class="field-label">入れるリスト<div class="seg" role="radiogroup" aria-label="入れるリスト"><button type="button" class="seg-b" role="radio" data-hlist="routine">日課リスト</button><button type="button" class="seg-b" role="radio" data-hlist="ongoing">継続リスト</button></div><p class="hint" id="hf-lh" style="margin:2px 0 0;font-weight:400"></p></div>
     <div class="hb-prev" id="hf-prev"></div>
     <label>名前<input id="hf-name" type="text" maxlength="30" value="${esc(x.name)}" placeholder="例：筋トレ"></label>
     <div class="field-label">アイコン<div class="hb-icons" role="radiogroup" aria-label="アイコン">${HAB_ICONS.map(i=>`<button type="button" class="hb-ipick" role="radio" data-hicon="${i[0]}" aria-label="${i[1]}" title="${i[1]}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${i[2]}</svg></button>`).join('')}</div>
     <button type="button" class="hb-imgopt hb-iimg" id="hf-imgpick" role="radio" aria-label="好きな画像を使う"><span class="hb-imgth" id="hf-imgth"></span><span class="hb-imgtx"><b>好きな画像を使う</b><small id="hf-imgsub">写真やイラストをアイコンにできます</small></span></button>
     <div class="hb-crop" id="hf-crop" hidden><div class="hb-cropbox" id="hf-cropbox"><img alt="" draggable="false"></div><div class="hb-cropside"><p class="hint" style="margin:0;font-weight:400">ドラッグで位置、2本指（PCはホイール）で拡大できます。</p><label class="btn-ghost hb-imgbtn">${icon('photo')}<span id="hf-imglbl">画像を選ぶ</span><input type="file" id="hf-img" accept="image/*" hidden></label></div></div></div>
     <div class="field-label">色<div class="hb-colors" role="radiogroup" aria-label="色">${HAB_COLORS.map(c=>`<button type="button" class="sw-b" role="radio" data-hcol="${c[0]}" aria-label="${c[0]}" style="background:${c[1]}"></button>`).join('')}</div></div>
-    <div class="field-label">記録のしかた<div class="seg" role="radiogroup" aria-label="記録のしかた">${Object.entries(HAB_KINDS).map(([k,v])=>`<button type="button" class="seg-b" role="radio" data-hkind="${k}">${v.label}</button>`).join('')}</div><p class="hint" id="hf-kh" style="margin:2px 0 0;font-weight:400"></p></div>
-    <div class="row2"><label>単位<input id="hf-unit" type="text" maxlength="8" value="${esc(x.unit||'')}"></label><label>目標（任意）<input id="hf-target" type="number" inputmode="decimal" min="0" step="any" value="${x.target||''}"></label></div>
-    <div class="field-label">目標の期間<div class="seg" role="radiogroup" aria-label="目標の期間"><button type="button" class="seg-b" role="radio" data-hper="week">1週間に</button><button type="button" class="seg-b" role="radio" data-hper="month">1か月に</button></div></div>
+    <div class="field-label" id="hf-kf">記録のしかた<div class="seg" role="radiogroup" aria-label="記録のしかた">${Object.entries(HAB_KINDS).map(([k,v])=>`<button type="button" class="seg-b" role="radio" data-hkind="${k}">${v.label}</button>`).join('')}</div><p class="hint" id="hf-kh" style="margin:2px 0 0;font-weight:400"></p></div>
+    <div class="row2" id="hf-urow"><label>単位<input id="hf-unit" type="text" maxlength="8" value="${esc(x.unit||'')}"></label><label id="hf-tgl">目標（任意）<input id="hf-target" type="number" inputmode="decimal" min="0" step="any" value="${x.target||''}"></label></div>
+    <div class="field-label" id="hf-perf">目標の期間<div class="seg" role="radiogroup" aria-label="目標の期間"><button type="button" class="seg-b" role="radio" data-hper="week">1週間に</button><button type="button" class="seg-b" role="radio" data-hper="month">1か月に</button><button type="button" class="seg-b" role="radio" data-hper="none">設定しない</button></div></div>
     <div class="form-actions">${isNew?'':'<button type="button" class="btn-danger" id="hf-del">削除</button>'}<span class="spacer"></span><button type="button" class="btn-ghost" data-close>キャンセル</button><button type="submit" class="btn-primary">保存</button></div></form>`,
   s=>{
     const sync=()=>{
@@ -1954,8 +1977,11 @@ function openHabitForm(src){
       $$('[data-hkind]',s).forEach(b=>{const on=b.dataset.hkind===x.kind;b.classList.toggle('is-on',on);b.setAttribute('aria-checked',on)});
       $$('[data-hper]',s).forEach(b=>{const on=b.dataset.hper===x.period;b.classList.toggle('is-on',on);b.setAttribute('aria-checked',on)});
       $('#hf-kh',s).textContent=HAB_KINDS[x.kind].hint;
+      $$('[data-hlist]',s).forEach(b=>{const on=b.dataset.hlist===x.list;b.classList.toggle('is-on',on);b.setAttribute('aria-checked',on)});
+      const og=x.list==='ongoing',nt=og||x.period==='none';$('#hf-tgl',s).hidden=nt;$('#hf-perf',s).hidden=og;$('#hf-kf',s).hidden=og;$('#hf-urow',s).classList.toggle('one',nt);$('#hf-unit',s).disabled=!og&&x.kind==='check';
+      $('#hf-lh',s).textContent=og?'目標はなし。やった分だけ数字が積み上がります（ドラマの話数、ゲームのプレイ時間など）':'週や月の目標に向けて、くり返し続けるもの';
       $('#hf-unit',s).disabled=x.kind==='check';
-      $('#hf-prev',s).innerHTML=habIcon(x)+`<b>${esc($('#hf-name',s).value||'日課の名前')}</b>`;
+      $('#hf-prev',s).innerHTML=habIcon(x)+`<b>${esc($('#hf-name',s).value||(og?'続けているものの名前':'日課の名前'))}</b>`;$('#hf-name',s).placeholder=og?'例：海外ドラマ、RPG':'例：筋トレ';
     };
     sync();$('#hf-name',s).addEventListener('input',sync);
     $$('[data-hicon]',s).forEach(b=>b.onclick=()=>{x.iconType='preset';x.icon=b.dataset.hicon;const n=$('#hf-name',s);if(!n.value.trim())n.value=(HAB_ICONS.find(i=>i[0]===x.icon)||[])[1]||'';sync()});
@@ -1969,9 +1995,10 @@ function openHabitForm(src){
     $$('[data-hcol]',s).forEach(b=>b.onclick=()=>{x.color=b.dataset.hcol;sync()});
     $$('[data-hkind]',s).forEach(b=>b.onclick=()=>{const prev=HAB_KINDS[x.kind].unit;x.kind=b.dataset.hkind;const u=$('#hf-unit',s);if(!u.value||u.value===prev||x.kind==='check')u.value=HAB_KINDS[x.kind].unit;sync()});
     $$('[data-hper]',s).forEach(b=>b.onclick=()=>{x.period=b.dataset.hper;sync()});
+    $$('[data-hlist]',s).forEach(b=>b.onclick=()=>{x.list=b.dataset.hlist;sync()});
     $('#hbForm',s).onsubmit=e=>{e.preventDefault();const name=$('#hf-name',s).value.trim();if(!name){$('#hf-name',s).focus();toast('名前を入れてください');return}
-      x.name=name;x.unit=x.kind==='check'?'日':($('#hf-unit',s).value.trim()||HAB_KINDS[x.kind].unit);const tg=parseFloat($('#hf-target',s).value);x.target=tg>0?tg:0;delete x.sample;
-      upsert(state.habits,'habits',x);closeSheet();renderHabits();toast(isNew?'日課を追加しました':'日課を保存しました')};
+      x.name=name;x.unit=x.list==='ongoing'?($('#hf-unit',s).value.trim()||'回'):x.kind==='check'?'日':($('#hf-unit',s).value.trim()||HAB_KINDS[x.kind].unit);const tg=parseFloat($('#hf-target',s).value);x.target=x.list==='ongoing'||x.period==='none'?0:(tg>0?tg:0);if(x.list==='ongoing')x.kind='count';delete x.sample;
+      upsert(state.habits,'habits',x);closeSheet();renderHabits();toast(isNew?`${x.list==='ongoing'?'継続リスト':'日課リスト'}に追加しました`:'保存しました')};
     const d=$('#hf-del',s);if(d)armDelete(d,()=>{softDelete(state.habits,'habits',x.id);state.habitLogs.filter(l=>alive(l)&&l.habitId===x.id).forEach(l=>softDelete(state.habitLogs,'habitLogs',l.id));closeSheet();renderHabits();toast('日課を削除しました')});
   });
 }
@@ -2026,11 +2053,12 @@ $('#navDay').onclick=()=>setPage('day');
 $('#navRem').onclick=()=>setPage('rem');
 $('#navHab').onclick=()=>setPage('habit');
 $('#navAdd').onclick=()=>{if(state.page==='rem')return openReminderForm();if(state.page==='habit')return openHabitForm();if(window.innerWidth<600)return main.dataset.show==='rec'?openEntryChooser():openEventForm();openAddChooser()};
-$('#habList').addEventListener('click',e=>{const t=e.target.closest('[data-hview],[data-hnav],[data-hact],[data-hab],[data-hadd]');if(!t)return;const ds=t.dataset;
-  if(ds.hadd!==undefined){openHabitForm();return}
+$('#habList').addEventListener('click',e=>{const t=e.target.closest('[data-hview],[data-hnav],[data-hact],[data-hnum],[data-hab],[data-hadd]');if(!t)return;const ds=t.dataset;
+  if(ds.hadd!==undefined){openHabitForm(null,ds.hadd||'routine');return}
   if(ds.hview){state.habView=ds.hview;renderHabits();return}
   if(ds.hnav!==undefined){const n=+ds.hnav,a=parse(state.habAnchor||today());if(n===0)state.habAnchor=null;else if(state.habView==='month')state.habAnchor=ymd(new Date(a.getFullYear(),a.getMonth()+n,1));else state.habAnchor=addDays(ymd(a),7*n);renderHabits();return}
   if(ds.hact){habAct(ds.hact);return}
+  if(ds.hnum){const x=state.habits.find(h=>h.id===ds.hnum);if(x)openHabAmount(x,today(),1);return}
   if(ds.hab)openHabDetail(ds.hab)});
 $('#remList').addEventListener('click',e=>{const t=e.target.closest('[data-tf],[data-catedit],[data-rem-toggle],[data-rem],[data-rem-done]');if(!t)return;
   if(t.dataset.tf){state.todoFilter=t.dataset.tf;renderReminders();return}
