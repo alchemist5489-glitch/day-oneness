@@ -273,49 +273,47 @@ html.has-bgimg .bottom-ui{background:none}
 .pg:not(.is-cur):not(.peek){visibility:hidden;max-height:0;overflow:hidden}
 #habList,#remList{max-width:720px;margin:0 auto}
 .nav-sp{width:68px;height:46px;visibility:hidden;pointer-events:none}
-.hb-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.hb-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;background:var(--surface-2);border-bottom:1px solid var(--line)}
-.hb-head h2{margin:0;font-size:1.2rem;font-weight:700;font-family:var(--font-head)}
-.hb-add{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.9rem;color:var(--accent);padding:6px 4px}
-.hb-add .ic{width:17px;height:17px}
-.hb-in{padding:14px 18px 8px}
-.hb-bar{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
-.hb-seg{flex:0 1 44%;min-width:0;max-width:240px;background:var(--surface-2);border-radius:10px;padding:3px;border:1px solid var(--line);gap:3px}
-.hb-seg .seg-b{border-radius:8px;padding:6px 0;border:0!important}
-.hb-nav{display:flex;align-items:center;gap:0;font-weight:700;margin-left:auto}
-.hb-nav .num{text-align:center;font-size:.95rem;white-space:nowrap}
-.hb-nav .icon-btn{width:30px;height:36px}
-.hb-cap{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:.8rem;font-weight:700;color:var(--muted);margin:12px 0 6px}
-.hb-today{margin-right:auto;font-size:.78rem;font-weight:700;color:var(--accent);padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.hb-list{display:flex;flex-direction:column}
-.hb-sec+.hb-sec{margin-top:10px;padding-top:12px;border-top:2px solid var(--line)}
-.hb-sech{display:flex;align-items:baseline;gap:8px;margin:4px 0 6px}
-.hb-sech h3{margin:0;font-size:1rem;font-weight:700;font-family:var(--font-head)}
-.hb-sech small{color:var(--muted);font-size:.76rem;font-weight:500}
-.hb-secadd{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:.8rem;font-weight:700;color:var(--accent);padding:4px 2px}
-.hb-secadd .ic{width:15px;height:15px}
-.hb-empty{padding:10px 2px 12px!important;font-size:.86rem}
-.hb-btn.hb-btn-sub{min-width:0;width:42px;padding:0;display:inline-grid;place-items:center;color:var(--muted)}
-.hb-btn-sub .ic{width:17px;height:17px}
-.hb-sum{font-size:.84rem;font-weight:700;color:var(--muted)}
-.hb-top .num small{font-size:.72rem;font-weight:700;color:var(--muted);margin-right:1px}
-#hf-urow.one{grid-template-columns:1fr}
-.hb-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
-.hb-list .hb-row:first-child{border-top:0;padding-top:6px}
-.hb-icbtn{display:block;border-radius:16px}
-.hb-row .hb-ic{width:76px;height:76px;border-radius:16px}
-.hb-row .hb-ic .ic{width:40px;height:40px;stroke-width:1.7}
-.hb-body{display:flex;flex-direction:column;gap:10px;min-width:0;padding-top:2px}
-.hb-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;text-align:left;color:var(--fg);min-width:0}
-.hb-top b{font-size:1.08rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hb-top .num{color:var(--hc);font-weight:700;font-size:.95rem;white-space:nowrap}
-.hb-prog{display:block;height:7px;border-radius:99px;background:color-mix(in srgb,var(--fg) 7%,var(--surface-2));overflow:hidden}
+/* 日課・習慣：スケジュール・ToDoに揃えたレイアウト */
+.hv-bar{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--surface);box-shadow:0 1px 3px rgba(20,30,25,.04)}
+.hv-seg{display:flex;flex:0 0 auto;gap:2px}
+.hv-seg button{padding:8px 18px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--fg);white-space:nowrap}
+.hv-seg button.is-on{background:var(--accent);color:var(--accent-fg)}
+.hv-div{width:1px;align-self:stretch;margin:6px 4px;background:var(--line)}
+.hv-nav{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0}
+.hv-nav .num{font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-nav .icon-btn{width:34px;height:36px;flex:none}
+.hb-today{display:inline-flex;margin:10px 0 0;font-size:.78rem;font-weight:700;color:var(--accent);padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.hv-sec{margin-top:22px}
+.hv-sech{display:flex;align-items:center;gap:8px;margin:0 4px 10px}
+.hv-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none;opacity:.75}
+.hv-sec.ongo .hv-dot{background:var(--watch)}
+.hv-sech h3{margin:0;font-size:1.12rem;font-weight:700;font-family:var(--font-head)}
+.hv-sech small{color:var(--muted);font-size:.78rem;font-weight:700;margin-left:4px}
+.hv-add{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:var(--fg);padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.hv-add .ic{width:15px;height:15px}
+.hb-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:2px 16px}
+.hv-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;row-gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.hv-row:first-child{border-top:0}
+.hv-ic{display:block;border-radius:14px}
+.hv-row .hb-ic{width:58px;height:58px;border-radius:14px}
+.hv-row .hb-ic .ic{width:30px;height:30px;stroke-width:1.7}
+.hv-mid{display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;color:var(--fg);min-width:0;align-self:stretch;justify-content:center}
+.hv-mid b{font-size:1.06rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hv-mid small{font-size:.8rem;color:var(--muted);font-weight:500}
+.hv-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.hv-num{color:var(--hc);font-weight:700;font-size:1.05rem;white-space:nowrap}
+.hv-num small{font-size:.7rem;color:var(--muted);margin-right:2px}
+.hv-btns{display:flex;gap:6px}
+.hv-row .hb-btn{min-width:96px;height:34px;padding:0 14px;border-radius:999px;font-size:.84rem;color:var(--accent);background:var(--surface-2)}
+.hv-row .hb-btn.is-done{background:var(--accent-soft);color:var(--accent)}
+.hv-row .hb-btn.hb-btn-sub{min-width:0;width:34px;padding:0;color:var(--muted)}
+.hv-row .hb-grid{grid-column:2/-1}
+.hb-prog{display:block;height:6px;border-radius:99px;background:color-mix(in srgb,var(--fg) 8%,var(--surface-2));overflow:hidden}
 .hb-prog i{display:block;height:100%;border-radius:inherit;background:var(--hc);transition:width .35s}
-.hb-act{display:flex;justify-content:flex-end;align-items:flex-end;gap:10px;flex-wrap:wrap}
-.hb-act .hb-grid{margin-right:auto}
-.hb-btn{min-width:118px;height:38px;padding:0 14px;border-radius:10px;font-weight:700;font-size:.9rem;background:var(--surface);color:var(--fg);border:1px solid var(--line);white-space:nowrap;box-shadow:0 1px 2px rgba(20,30,25,.05)}
-.hb-btn:hover{border-color:var(--hc)}
-.hb-btn.is-done{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 18%,transparent);box-shadow:none}
+.hb-empty{padding:16px 2px!important;font-size:.86rem}
+.hb-btn{height:38px;padding:0 14px;font-weight:700;font-size:.9rem;border:1px solid var(--line);white-space:nowrap}
+.hb-btn-sub .ic{width:16px;height:16px}
+#hf-urow.one{grid-template-columns:1fr}
 .hb-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;background:color-mix(in srgb,var(--hc) 15%,var(--surface));color:var(--hc);overflow:hidden}
 .hb-ic .ic{width:24px;height:24px}
 .hb-ic.is-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -324,8 +322,8 @@ html.has-bgimg .bottom-ui{background:none}
 .hb-grid i.e{background:none}
 .hb-grid i.on{background:var(--hc)}
 .hb-grid i.td{box-shadow:0 0 0 1.5px var(--fg)}
-@media (min-width:600px){.hb-row .hb-ic{width:88px;height:88px}.hb-row .hb-ic .ic{width:44px;height:44px}.hb-in{padding:16px 22px 10px}.hb-head{padding:16px 22px}}
-@media (max-width:380px){.hb-row{gap:12px}.hb-row .hb-ic{width:64px;height:64px}.hb-row .hb-ic .ic{width:34px;height:34px}.hb-btn{min-width:100px}}
+@media (min-width:600px){.hv-row .hb-ic{width:66px;height:66px}.hb-card{padding:2px 20px}}
+@media (max-width:380px){.hv-seg button{padding:8px 12px}.hv-row{column-gap:10px}.hv-row .hb-ic{width:50px;height:50px}.hv-row .hb-btn{min-width:84px}}
 .hb-dhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .hb-dhead b{display:block;font-size:1.05rem}
 .hb-dhead small{color:var(--muted)}
@@ -637,8 +635,8 @@ button.mv-day:hover{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--accent) 4
 .mv-dot{position:absolute;right:8px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--surface)}
 .mv-legend{flex:none;margin:0;display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line);font-size:.86rem;color:var(--fg)}
 .mv-legend i{width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
-html.has-bgimg .hb-card,html.has-bgimg .hb-btn:not(.is-done),html.has-bgimg .hb-today{background:color-mix(in srgb,var(--surface) var(--panel-a,100%),transparent)}
-html.has-bgimg .hb-head,html.has-bgimg .hb-seg{background:color-mix(in srgb,var(--surface-2) var(--panel-a,100%),transparent)}
+html.has-bgimg .hb-card,html.has-bgimg .hv-bar,html.has-bgimg .hv-add,html.has-bgimg .hb-today{background:color-mix(in srgb,var(--surface) var(--panel-a,100%),transparent)}
+html.has-bgimg .hv-row .hb-btn:not(.is-done){background:color-mix(in srgb,var(--surface-2) var(--panel-a,100%),transparent)}
 html.has-bgimg .mv{background:transparent}
 html.has-bgimg .mv-card{background:color-mix(in srgb,var(--surface) var(--panel-a,100%),transparent)}
 @media (prefers-reduced-motion:no-preference){
@@ -724,7 +722,7 @@ html[data-style="cyber"] .card::before{content:"";position:absolute;left:0;top:1
 html[data-style="cyber"] .sched .t,html[data-style="cyber"] .tl-b small,html[data-style="cyber"] .hd-date h1{font-family:ui-monospace,"Roboto Mono","Droid Sans Mono",monospace;letter-spacing:.02em}
 html[data-style="cyber"] .hd-date h1{text-shadow:0 0 12px rgba(124,242,226,.35)}
 html[data-style="cyber"] .navbar{border-radius:4px;box-shadow:0 0 0 1px rgba(124,242,226,.12),0 8px 24px rgba(0,0,0,.4)}
-html[data-style="cyber"] .nav-b,html[data-style="cyber"] .hb-ic,html[data-style="cyber"] .nav-add{border-radius:3px}
+html[data-style="cyber"] .nav-b,html[data-style="cyber"] .hb-ic,html[data-style="cyber"] .hv-bar,html[data-style="cyber"] .hv-seg button,html[data-style="cyber"] .nav-add{border-radius:3px}
 html[data-style="cyber"] .nav-add{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));box-shadow:0 0 14px rgba(124,242,226,.45)}
 html[data-style="cyber"] .wk-day.is-sel{box-shadow:0 0 12px rgba(124,242,226,.5)}
 html[data-style="cyber"] .chip{border-radius:2px}
@@ -966,7 +964,7 @@ function render(){autoApplyTemplates(state.date);autoApplySleep(state.date);rend
 function renderHeader(){
   const d=parse(state.date),isT=state.date===today();
   const pg=state.page,other=pg==='rem'||pg==='habit';$('#openMonth').hidden=other;
-  $('#hdDate').textContent=pg==='rem'?'ToDo':pg==='habit'?'':`${d.getMonth()+1}月${d.getDate()}日`;
+  $('#hdDate').textContent=pg==='rem'?'ToDo':pg==='habit'?'日課・習慣':`${d.getMonth()+1}月${d.getDate()}日`;
   $('#hdDow').textContent=other?'':DOW[d.getDay()];
   $('#recH').textContent=isT?'今日の記録':`${d.getMonth()+1}/${d.getDate()}の記録`;
   const last=state.meta.lastExport,real=state.entries.some(e=>alive(e)&&!e.sample)||state.events.some(e=>alive(e)&&!e.sample);
@@ -1880,28 +1878,27 @@ function renderHabits(){
   const el=$('#habList');if(!el)return;
   const r=habRange(),t=today(),list=habits(),mon=state.habView==='month';
   const isCur=mon?r.from.slice(0,7)===t.slice(0,7):(t>=r.from&&t<=r.to);
-  let h=`<div class="hb-card"><div class="hb-head"><h2>日課・習慣</h2><button type="button" class="hb-add" data-hadd>${icon('plus')}習慣を追加</button></div><div class="hb-in">
-    <div class="hb-bar"><div class="seg hb-seg" role="radiogroup" aria-label="表示する期間"><button type="button" class="seg-b${!mon?' is-on':''}" role="radio" aria-checked="${!mon}" data-hview="week">1週間</button><button type="button" class="seg-b${mon?' is-on':''}" role="radio" aria-checked="${mon}" data-hview="month">1か月</button></div>
-    <div class="hb-nav"><button type="button" class="icon-btn" data-hnav="-1" aria-label="前へ">${icon('chevL')}</button><span class="num">${r.label}</span><button type="button" class="icon-btn" data-hnav="1" aria-label="次へ">${icon('chevR')}</button></div></div>
-    <p class="hb-cap">${isCur?'':`<button type="button" class="hb-today" data-hnav="0">${mon?'今月':'今週'}へ戻る</button>`}<span>${isCur?(mon?'今月の進捗':'今週の進捗'):'この期間の進捗'}</span></p>`;
-  if(list.some(x=>x.sample))h+=`<div class="notice"><span>サンプルの日課を表示しています。</span><button type="button" data-clear-samples>サンプルを消す</button></div>`;
   const pl=isCur?(mon?'今月':'今週'):(mon?'この月':'この週');
+  let h=`<div class="hv-bar"><div class="hv-seg" role="radiogroup" aria-label="表示する期間"><button type="button" class="${!mon?'is-on':''}" role="radio" aria-checked="${!mon}" data-hview="week">1週間</button><button type="button" class="${mon?'is-on':''}" role="radio" aria-checked="${mon}" data-hview="month">1か月</button></div><span class="hv-div"></span>
+    <div class="hv-nav"><button type="button" class="icon-btn" data-hnav="-1" aria-label="前へ">${icon('chevL')}</button><span class="num">${r.label}</span><button type="button" class="icon-btn" data-hnav="1" aria-label="次へ">${icon('chevR')}</button></div></div>
+    ${isCur?'':`<button type="button" class="hb-today" data-hnav="0">${mon?'今月':'今週'}へ戻る</button>`}`;
+  if(list.some(x=>x.sample))h+=`<div class="notice" style="margin-top:14px"><span>サンプルの日課を表示しています。</span><button type="button" data-clear-samples>サンプルを消す</button></div>`;
   const row=x=>{
-    const on=isOngo(x),logs=habLogs(x,r.from,r.to),v=habVal(x,logs),tg=habTarget(x,r),pct=tg?Math.min(100,v/tg*100):Math.min(100,v*10),unit=esc(x.unit||HAB_KINDS[x.kind].unit);
+    const on=isOngo(x),logs=habLogs(x,r.from,r.to),v=habVal(x,logs),tg=habTarget(x,r),pct=tg?Math.min(100,v/tg*100):0,unit=esc(x.unit||HAB_KINDS[x.kind].unit);
     const doneToday=x.kind==='check'&&state.habitLogs.some(l=>alive(l)&&l.habitId===x.id&&l.date===t);
     const btn=on?`<button type="button" class="hb-btn hb-btn-sub" data-hnum="${x.id}" aria-label="数を入れて記録">${icon('edit')}</button><button type="button" class="hb-btn" data-hact="${x.id}">＋1${unit}</button>`:x.kind==='check'?(doneToday?`<button type="button" class="hb-btn is-done" data-hact="${x.id}">✓ 記録済み</button>`:`<button type="button" class="hb-btn" data-hact="${x.id}">記録する</button>`):x.kind==='count'?`<button type="button" class="hb-btn" data-hact="${x.id}">＋1${unit}</button>`:`<button type="button" class="hb-btn" data-hact="${x.id}">記録する</button>`;
     let grid='';
     if(mon){const byDay=new Set(logs.map(l=>l.date));let g='';const lead=parse(r.from).getDay();for(let i=0;i<lead;i++)g+='<i class="e"></i>';for(let d=1;d<=r.days;d++){const s=`${r.from.slice(0,8)}${pad(d)}`;g+=`<i class="${byDay.has(s)?'on':''}${s===t?' td':''}"></i>`}grid=`<div class="hb-grid" aria-hidden="true">${g}</div>`}
     const total=on?habVal(x,state.habitLogs.filter(l=>alive(l)&&l.habitId===x.id)):0;
-    const top=on?`<span class="num"><small>累計</small> ${fmtNum(total)}${unit}</span>`:`<span class="num">${fmtNum(v)}${tg?`/${tg}`:''}${unit}</span>`;
-    const mid=on?`<span class="hb-sum num">${pl} ${v?'+'+fmtNum(v)+unit:'まだ記録なし'}</span>`:!tg?`<span class="hb-sum">目標なし</span>`:`<span class="hb-prog" role="img" aria-label="${tg?'目標の'+Math.round(pct)+'%':''}"><i style="width:${pct}%"></i></span>`;
-    return `<div class="hb-row${on?' is-ongo':''}" style="--hc:${hcol(x.color)}"><button type="button" class="hb-icbtn" data-hab="${x.id}" aria-label="${esc(x.name)}の記録を見る">${habIcon(x)}</button>
-      <div class="hb-body"><button type="button" class="hb-top" data-hab="${x.id}"><b>${esc(x.name)}</b>${top}</button>
-      ${mid}<div class="hb-act">${grid}${btn}</div></div></div>`};
+    const num=on?`${fmtNum(total)}${unit}`:`${fmtNum(v)}${tg?` / ${tg}`:''}${unit}`;
+    const sub=on?`<small>${pl} ${v?'+'+fmtNum(v)+unit:'まだ記録なし'}</small>`:tg?`<small>${x.period==='month'?'1か月':'1週間'}に${fmtNum(+x.target)}${unit}</small><span class="hb-prog" role="img" aria-label="目標の${Math.round(pct)}%"><i style="width:${pct}%"></i></span>`:`<small>目標なし</small>`;
+    return `<div class="hv-row${on?' is-ongo':''}" style="--hc:${hcol(x.color)}"><button type="button" class="hv-ic" data-hab="${x.id}" aria-label="${esc(x.name)}の記録を見る">${habIcon(x)}</button>
+      <button type="button" class="hv-mid" data-hab="${x.id}"><b>${esc(x.name)}</b>${sub}</button>
+      <div class="hv-right"><span class="hv-num num">${num}</span><div class="hv-btns">${btn}</div></div>${grid}</div>`};
   const sec=(key,title,sub,empty)=>{const arr=list.filter(x=>(isOngo(x)?'ongoing':'routine')===key);
-    return `<section class="hb-sec"><div class="hb-sech"><h3>${title}</h3><small>${sub}</small><button type="button" class="hb-secadd" data-hadd="${key}" aria-label="${title}に追加">${icon('plus')}追加</button></div>
-      ${arr.length?`<div class="hb-list">${arr.map(row).join('')}</div>`:`<p class="empty hb-empty">${empty}</p>`}</section>`};
-  h+=sec('routine','日課リスト','目標に向けて',`日課はまだありません。「追加」から作れます。`)+sec('ongoing','継続リスト','やった分だけ積み上げ',`継続中のものはまだありません。ドラマやゲーム、長く続けている作業などを追加できます。`)+`</div></div>`;
+    return `<section class="hv-sec${key==='ongoing'?' ongo':''}"><div class="hv-sech"><i class="hv-dot"></i><h3>${title}</h3><small>${sub}</small><button type="button" class="hv-add" data-hadd="${key}" aria-label="${title}に追加">${icon('plus')}追加</button></div>
+      <div class="hb-card">${arr.length?arr.map(row).join(''):`<p class="empty hb-empty">${empty}</p>`}</div></section>`};
+  h+=sec('routine','日課リスト',`${pl}の記録`,'日課はまだありません。「追加」から作れます。')+sec('ongoing','継続リスト','これまでの累計','継続中のものはまだありません。ドラマやゲーム、長く続けている作業などを追加できます。');
   el.innerHTML=h;
 }
 function habAct(id){
