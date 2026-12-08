@@ -207,6 +207,10 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .choice.event .ico{background:var(--accent-soft);color:var(--accent)}
 .choice.read .ico{background:var(--read-soft);color:var(--read)}
 .choice.watch .ico{background:var(--watch-soft);color:var(--watch)}
+:root{--play:color-mix(in srgb,#6a4fc0 78%,var(--fg));--play-soft:color-mix(in srgb,#7a5fd0 15%,var(--surface))}
+.choice.play .ico{background:var(--play-soft);color:var(--play)}
+.choice.play{grid-column:1/-1}
+.chip.play{background:var(--play-soft);color:var(--play)}
 .choice.done .ico{background:var(--done-soft);color:var(--done)}
 .choice.thought .ico{background:var(--thought-soft);color:var(--thought)}
 :root{--ate:color-mix(in srgb,#c2661c 78%,var(--fg));--ate-soft:color-mix(in srgb,#e0892f 16%,var(--surface))}
@@ -885,6 +889,10 @@ const ICONS={
   chevL:'<path d="M15 6l-6 6 6 6"/>', chevR:'<path d="M9 6l6 6-6 6"/>',
   plus:'<path d="M12 5v14M5 12h14"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  game:'<path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M8 10.5v3M6.5 12h3M15.5 11h.01M17.5 12.5h.01"/>',
+  phonegame:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M10 10l4 2-4 2z"/>',
+  pcgame:'<rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M9 20h6M12 16v4"/><path d="M8.5 10h3M10 8.5v3M15 10h.01"/>',
+  board:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>',
   more:'<circle cx="5.5" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="18.5" cy="12" r=".9"/>'
 };
 const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -897,7 +905,11 @@ const CATS=[
   {id:'cat-movie',group:'watched',name:'映画',icon:'movie'},
   {id:'cat-drama',group:'watched',name:'ドラマ',icon:'drama',unit:'話',numLabel:'話数'},
   {id:'cat-anime',group:'watched',name:'アニメ',icon:'anime',unit:'話',numLabel:'話数'},
-  {id:'cat-net',group:'watched',name:'ネット動画',icon:'net',unit:'パート',numLabel:'パート数'}
+  {id:'cat-net',group:'watched',name:'ネット動画',icon:'net',unit:'パート',numLabel:'パート数'},
+  {id:'cat-console',group:'played',name:'家庭用ゲーム',icon:'game'},
+  {id:'cat-mobile',group:'played',name:'スマホゲーム',icon:'phonegame'},
+  {id:'cat-pc',group:'played',name:'PCゲーム',icon:'pcgame'},
+  {id:'cat-board',group:'played',name:'ボードゲーム',icon:'board'}
 ];
 const catById=id=>CATS.find(c=>c.id===id);
 const KINDS={
@@ -905,12 +917,13 @@ const KINDS={
   thought:{label:'思ったこと',icon:'bulb',cls:'thought',sub:'感じたことを一行で'},
   read:{label:'読んだ',icon:'novel',cls:'read',sub:'漫画・小説・新書・雑誌'},
   watched:{label:'観た',icon:'movie',cls:'watch',sub:'映画・ドラマ・アニメ・動画'},
+  played:{label:'遊んだ',icon:'game',cls:'play',sub:'家庭用・スマホ・PC・ボードゲーム'},
   ate:{label:'食べたもの',icon:'meal',cls:'ate',sub:'料理や食事を、一言と写真で',ph:'例：駅前の定食屋で唐揚げ定食。衣がさくさくだった。'},
   bought:{label:'買ったもの',icon:'bag',cls:'bought',sub:'買った物を、一言と写真で',ph:'例：前から欲しかったマグカップ。'}
 };
 const isSnap=k=>k==='ate'||k==='bought';
 const hasPhotoField=k=>isMedia(k)||isSnap(k);
-const isMedia=k=>k==='read'||k==='watched';
+const isMedia=k=>k==='read'||k==='watched'||k==='played';
 
 /* ---------- 保存（IndexedDB） ---------- */
 const STORES=['events','entries','photos','meta','reminders','habits','habitLogs'];
@@ -1085,7 +1098,7 @@ function renderSchedule(){
 
 function renderRecords(){
   const all=entriesOn(state.date),cards=all.filter(e=>isMedia(e.kind)),ate=all.filter(e=>isSnap(e.kind)).sort((a,b)=>(a.kind===b.kind?0:a.kind==='ate'?-1:1)),done=all.filter(e=>e.kind==='done'),th=all.filter(e=>e.kind==='thought');
-  if(!all.length){$('#records').innerHTML=`<p class="empty">まだ記録はありません。読んだもの、観たもの、食べたもの、買ったもの、やれたことを残しておけます。</p>`;return}
+  if(!all.length){$('#records').innerHTML=`<p class="empty">まだ記録はありません。読んだもの、観たもの、遊んだもの、食べたもの、買ったもの、やれたことを残しておけます。</p>`;return}
   let h='';
   if(cards.length)h+=`<div class="records">${cards.map(e=>{const c=catById(e.categoryId)||CATS[0],k=KINDS[e.kind],p=e.photoId&&state.photos.get(e.photoId);
     return `<div class="card" role="button" tabindex="0" data-entry="${e.id}"><div class="card-head"><span class="chip ${k.cls}">${icon(c.icon)}${esc(c.name)}</span><h3>${esc(e.title)}</h3>${numText(e)?`<span class="num-tag num">${numText(e)}</span>`:''}</div>${e.body?`<p>${esc(e.body)}</p>`:''}${p?`<span class="thumb"><img src="${p.thumb}" alt="添付写真"></span>`:''}</div>`}).join('')}</div>`;
@@ -1196,15 +1209,16 @@ function openEventActions(id){
       s2=>$$('[data-pick]',s2).forEach(b=>b.onclick=()=>openEntryForm(b.dataset.pick,null,{date:e.date,title:e.title,fromEventId:e.id})))});
 }
 
-function numText(e){const c=catById(e.categoryId);if(!c||!c.unit||!e.numFrom)return '';const a=e.numFrom,b=e.numTo;
+function numText(e){if(e.kind==='played')return e.progress?esc(e.progress):'';const c=catById(e.categoryId);if(!c||!c.unit||!e.numFrom)return '';const a=e.numFrom,b=e.numTo;
   if(c.unit==='パート')return b?`パート${a}〜${b}`:`パート${a}`;return b?`${a}〜${b}${c.unit}`:`第${a}${c.unit}`}
 function openEntryForm(kind,entry,pre={}){
-  const media=isMedia(kind),k=KINDS[kind],cats=CATS.filter(c=>c.group===(kind==='read'?'read':'watched'));
+  const media=isMedia(kind),k=KINDS[kind],cats=CATS.filter(c=>c.group===(kind==='read'?'read':kind==='played'?'played':'watched'));
   const e=entry?{...entry}:{id:uid(),kind,date:pre.date||state.date,categoryId:media?cats[0].id:null,title:media?(pre.title||''):'',body:media?'':(pre.title||''),photoId:null,fromEventId:pre.fromEventId||null,order:Date.now()};
   let photo=e.photoId?state.photos.get(e.photoId)||null:null,photoChanged=false;
   const body=media?`
     <div class="field-label">カテゴリ<div class="cats" role="radiogroup">${cats.map(c=>`<label><input type="radio" name="cat" value="${c.id}"${c.id===e.categoryId?' checked':''}>${icon(c.icon)}${esc(c.name)}</label>`).join('')}</div></div>
-    <label>タイトル<input id="f-title" type="text" maxlength="100" value="${esc(e.title)}" placeholder="${kind==='read'?'例：短編集を1話':'例：映画を1本'}"></label>
+    <label>タイトル<input id="f-title" type="text" maxlength="100" value="${esc(e.title)}" placeholder="${kind==='read'?'例：短編集を1話':kind==='played'?'例：RPGのメインストーリー':'例：映画を1本'}"></label>${kind==='played'?`
+    <label>進み具合（任意）<input id="f-prog" type="text" maxlength="30" value="${esc(e.progress||'')}" placeholder="例：第3章、ステージ5、Lv.40"></label>`:''}
     <div class="field-label" id="f-numrow" hidden><span><span id="f-numlbl"></span>（任意）</span><div class="num-row"><input id="f-n1" type="number" inputmode="numeric" min="1" step="1" value="${e.numFrom||''}" aria-label="開始"><span>〜</span><input id="f-n2" type="number" inputmode="numeric" min="1" step="1" value="${e.numTo||''}" aria-label="終わり（任意）"><span id="f-unit"></span></div><p class="hint" style="margin:0;font-weight:400">1つだけなら左側だけ入れてください。</p></div>
     <label>一言<textarea id="f-body" rows="3" placeholder="印象に残ったことなど">${esc(e.body)}</textarea></label>
     <div class="photo-field"><span class="field-label">写真</span><div class="photo-prev" id="f-prev"></div><div class="photo-btns"><label class="btn-ghost" style="flex-direction:row;color:var(--fg);font-size:.9rem">${icon('photo')}<span id="f-photo-lbl">写真を選ぶ</span><input type="file" id="f-photo" accept="image/*" hidden></label><button type="button" class="btn-ghost" id="f-photo-rm" hidden>外す</button></div></div>`
@@ -1233,6 +1247,7 @@ function openEntryForm(kind,entry,pre={}){
       e.date=$('#f-date',s).value||state.date;e.body=bodyTxt;e.title=title;delete e.sample;
       if(media){const c=$('input[name=cat]:checked',s);e.categoryId=c?c.value:cats[0].id;
         const cc=catById(e.categoryId),p=v=>{const n=parseInt(v,10);return n>0?n:null};
+        if(kind==='played')e.progress=$('#f-prog',s).value.trim();
         if(cc&&cc.unit){let a=p($('#f-n1',s).value),b=p($('#f-n2',s).value);if(!a&&b){a=b;b=null}if(b&&b<=a)b=null;e.numFrom=a;e.numTo=b}else{e.numFrom=null;e.numTo=null}}
       if(photoChanged){if(e.photoId){state.photos.delete(e.photoId);hardDel('photos',e.photoId)}
         if(photo){photo.id=uid();state.photos.set(photo.id,photo);put('photos',photo);e.photoId=photo.id}else e.photoId=null}
