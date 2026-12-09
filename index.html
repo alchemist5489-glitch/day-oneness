@@ -222,6 +222,22 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .card.snap-card .card-head{margin-bottom:2px}
 .card.snap-card p{font-weight:500;color:var(--fg)}
 .choice.wide{grid-column:1/-1}
+/* 記録から日課へ */
+.hl-box{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface-2)}
+.hl-on{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:.92rem!important;color:var(--fg)!important;font-weight:700}
+.hl-on input{width:20px;height:20px;accent-color:var(--accent)}
+#hl-body{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+#hl-body[hidden]{display:none}
+.hl-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto}
+.hl-opt{position:relative;display:flex!important;flex-direction:row!important;align-items:center;gap:10px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)!important;font-size:.9rem!important;cursor:pointer}
+.hl-opt input{position:absolute;opacity:0;pointer-events:none}
+.hl-opt:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.hl-opt .hb-ic{width:32px;height:32px;border-radius:9px}
+.hl-opt .hb-ic .ic{width:18px;height:18px}
+.hl-opt b{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-opt small{color:var(--muted);font-size:.72rem;font-weight:700}
+.hl-amt{display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.hl-amt[hidden]{display:none}
 /* 記録の種類：アイコンのタイル */
 .kc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;padding:4px 0 8px}
 .kc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 2px;border-radius:14px;color:var(--fg);min-width:0}
@@ -1232,6 +1248,7 @@ function openEntryForm(kind,entry,pre={}){
   const media=isMedia(kind),k=KINDS[kind],cats=CATS.filter(c=>c.group===(kind==='read'?'read':kind==='played'?'played':'watched'));
   const e=entry?{...entry}:{id:uid(),kind,date:pre.date||state.date,categoryId:media?cats[0].id:null,title:media?(pre.title||''):'',body:media?'':(pre.title||''),photoId:null,fromEventId:pre.fromEventId||null,order:Date.now()};
   let photo=e.photoId?state.photos.get(e.photoId)||null:null,photoChanged=false;
+  const hlLink=entry?state.habitLogs.find(l=>alive(l)&&l.fromEntryId===entry.id&&state.habits.some(h=>h.id===l.habitId&&alive(h))):null;
   const body=media?`
     <div class="field-label">カテゴリ<div class="cats" role="radiogroup">${cats.map(c=>`<label><input type="radio" name="cat" value="${c.id}"${c.id===e.categoryId?' checked':''}>${icon(c.icon)}${esc(c.name)}</label>`).join('')}</div></div>
     <label>タイトル<input id="f-title" type="text" maxlength="100" value="${esc(e.title)}" placeholder="${kind==='read'?'例：短編集を1話':kind==='played'?'例：RPGのメインストーリー':'例：映画を1本'}"></label>${kind==='played'?`
@@ -1244,6 +1261,9 @@ function openEntryForm(kind,entry,pre={}){
     :`<label>${k.label}<textarea id="f-body" rows="3" placeholder="${kind==='done'?'例：机の上を片づけた。':'例：夜に少し余裕があると、本を開きやすい。'}">${esc(e.body)}</textarea></label>`;
   openSheet(`${k.label}を${entry?'編集':'記録'}`,`<form class="form" id="enForm" novalidate>
     <label>日付<input id="f-date" type="date" value="${e.date}"></label>${body}
+    ${media&&habits().length?`<div class="hl-box"><label class="hl-on"><input type="checkbox" id="hl-on"${hlLink?' checked':''}>日課にも記録する</label>
+      <div id="hl-body" hidden><div class="hl-list" id="hl-list" role="radiogroup" aria-label="記録する日課"></div>
+      <div class="hl-amt" id="hl-amtrow"><span>量</span><div class="num-row"><input id="hl-n" type="number" inputmode="decimal" min="0" step="any" aria-label="記録する量"><span id="hl-u"></span></div></div></div></div>`:''}
     <div class="form-actions">${entry?'<button type="button" class="btn-danger" id="f-del">削除</button>':''}<span class="spacer"></span><button type="button" class="btn-ghost" data-close>キャンセル</button><button type="submit" class="btn-primary">保存</button></div></form>`,
   s=>{
     const showPhoto=()=>{if(!hasPhotoField(kind))return;$('#f-prev',s).innerHTML=photo?`<button type="button" class="photo-open" aria-label="写真を大きく見る"><img src="${photo.thumb}" alt="選んだ写真"><span class="photo-zoom">${icon('photo')}拡大</span></button>`:'';const po=$('.photo-open',s);if(po)po.onclick=()=>viewPhoto(photo.full||photo.thumb);$('#f-photo-rm',s).hidden=!photo;$('#f-photo-lbl',s).textContent=photo?'写真を変える':'写真を選ぶ'};
@@ -1255,6 +1275,23 @@ function openEntryForm(kind,entry,pre={}){
     if(media){
       const updNum=()=>{const ch=$('input[name=cat]:checked',s),c=ch&&catById(ch.value),row=$('#f-numrow',s);row.hidden=!(c&&c.unit);if(c&&c.unit){$('#f-numlbl',s).textContent=c.numLabel;$('#f-unit',s).textContent=c.unit}};
       updNum();$$('input[name=cat]',s).forEach(r=>r.addEventListener('change',updNum));
+    }
+    if($('#hl-on',s)){
+      let sel=hlLink?hlLink.habitId:null,touched=!!hlLink;
+      const KW={read:['読','本','漫画','小説','書'],watched:['観','見','ドラマ','アニメ','映画','動画'],played:['ゲーム','遊','プレイ']};
+      const autoAmt=()=>{const a=parseInt($('#f-n1',s)?.value,10),b=parseInt($('#f-n2',s)?.value,10);return a>0&&b>a?b-a+1:1};
+      const rank=()=>{const t=($('#f-title',s).value||'').replace(/\s/g,''),ch=$('input[name=cat]:checked',s),c=ch&&catById(ch.value),kw=[...(KW[kind]||[]),...(c?[c.name]:[])];
+        return habits().map(h=>{let sc=0;if(t&&(t.includes(h.name)||h.name.includes(t)))sc+=3;if(kw.some(w=>h.name.includes(w)||w.includes(h.name)))sc+=2;if(isOngo(h))sc+=.5;return{h,sc}}).sort((a,b)=>b.sc-a.sc).map(o=>o.h)};
+      const draw=()=>{const list=rank();if(!sel||!list.some(h=>h.id===sel))sel=list[0]&&list[0].id;
+        $('#hl-list',s).innerHTML=list.map(h=>`<label class="hl-opt" style="--hc:${hcol(h.color)}"><input type="radio" name="hlh" value="${h.id}"${h.id===sel?' checked':''}>${habIcon(h)}<b>${esc(h.name)}</b><small>${isOngo(h)?'継続':'日課'}</small></label>`).join('');
+        const h=state.habits.find(x=>x.id===sel);$('#hl-amtrow',s).hidden=!h||h.kind==='check';$('#hl-u',s).textContent=h?(h.unit||HAB_KINDS[h.kind].unit):'';
+        if(!touched)$('#hl-n',s).value=autoAmt()};
+      const tog=()=>{const on=$('#hl-on',s).checked;$('#hl-body',s).hidden=!on;if(on)draw()};
+      if(hlLink)$('#hl-n',s).value=hlLink.amount;
+      $('#hl-on',s).onchange=tog;tog();
+      $('#hl-list',s).addEventListener('change',x=>{if(x.target.name==='hlh'){sel=x.target.value;draw()}});
+      $('#hl-n',s).addEventListener('input',()=>{touched=true});
+      ['#f-n1','#f-n2'].forEach(q=>{const i=$(q,s);if(i)i.addEventListener('input',()=>{if(!touched&&$('#hl-on',s).checked)$('#hl-n',s).value=autoAmt()})});
     }
     $('#enForm',s).onsubmit=x=>{x.preventDefault();
       const bodyTxt=$('#f-body',s).value.trim(),title=media?$('#f-title',s).value.trim():'';
@@ -1268,8 +1305,16 @@ function openEntryForm(kind,entry,pre={}){
         if(cc&&cc.unit){let a=p($('#f-n1',s).value),b=p($('#f-n2',s).value);if(!a&&b){a=b;b=null}if(b&&b<=a)b=null;e.numFrom=a;e.numTo=b}else{e.numFrom=null;e.numTo=null}}
       if(photoChanged){if(e.photoId){state.photos.delete(e.photoId);hardDel('photos',e.photoId)}
         if(photo){photo.id=uid();state.photos.set(photo.id,photo);put('photos',photo);e.photoId=photo.id}else e.photoId=null}
-      upsert(state.entries,'entries',e);closeSheet();if(e.date!==state.date){state.date=e.date;setView(e.date)}render();toast(entry?'記録を更新しました':'記録しました')};
-    const d=$('#f-del',s);if(d)armDelete(d,()=>{softDelete(state.entries,'entries',e.id);closeSheet();render();toast('記録を削除しました')});
+      upsert(state.entries,'entries',e);
+      let hmsg='';
+      if($('#hl-on',s)){const lk=state.habitLogs.find(l=>alive(l)&&l.fromEntryId===e.id),on=$('#hl-on',s).checked,hc=$('input[name=hlh]:checked',s),h=hc&&state.habits.find(x=>x.id===hc.value);
+        if(on&&h){const amt=h.kind==='check'?1:(parseFloat($('#hl-n',s).value)>0?parseFloat($('#hl-n',s).value):1);
+          if(lk){Object.assign(lk,{habitId:h.id,date:e.date,amount:amt});upsert(state.habitLogs,'habitLogs',lk);hmsg=`（日課「${h.name}」も更新）`}
+          else if(h.kind==='check'&&state.habitLogs.some(l=>alive(l)&&l.habitId===h.id&&l.date===e.date))hmsg=`（「${h.name}」はこの日すでに記録済み）`;
+          else{addHabLog(h,e.date,amt,{fromEntryId:e.id});hmsg=`（日課「${h.name}」にも記録）`}}
+        else if(lk){softDelete(state.habitLogs,'habitLogs',lk.id);hmsg='（日課の記録を外しました）'}}
+      closeSheet();if(e.date!==state.date){state.date=e.date;setView(e.date)}render();toast((entry?'記録を更新しました':'記録しました')+hmsg,hmsg?3200:undefined)};
+    const d=$('#f-del',s);if(d)armDelete(d,()=>{softDelete(state.entries,'entries',e.id);state.habitLogs.filter(l=>alive(l)&&l.fromEntryId===e.id).forEach(l=>softDelete(state.habitLogs,'habitLogs',l.id));closeSheet();render();toast('記録を削除しました')});
   });
 }
 
@@ -1958,7 +2003,7 @@ function openHabDetail(id){
   const hevs=state.events.filter(e=>alive(e)&&e.fromHabitId===x.id&&e.date>=today()).sort((a,b)=>`${a.date}${a.time}`<`${b.date}${b.time}`?-1:1).slice(0,5);
   openSheet(esc(x.name),`<div class="hb-dhead">${habIcon(x)}<div><b>${esc(x.name)}</b><small>${isOngo(x)?tgt:`${k.label}で記録・${tgt}`}</small></div></div>
     <p class="group-label" style="margin-top:4px">${r.label}の記録</p>
-    <div class="hb-logs">${logs.length?logs.map(l=>{const d=parse(l.date);const ev=l.fromEventId&&state.events.find(e=>e.id===l.fromEventId);return `<div class="hb-log"><span class="num">${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）</span><span>${x.kind==='check'?'やった':fmtNum(+l.amount)+esc(unit)}${ev?`<small>予定「${esc(ev.title)}」から</small>`:''}</span><button type="button" class="btn-danger hb-del" data-ldel="${l.id}">取り消す</button></div>`}).join(''):'<p class="empty" style="padding:8px 4px">この期間の記録はありません。</p>'}</div>
+    <div class="hb-logs">${logs.length?logs.map(l=>{const d=parse(l.date);const ev=l.fromEventId&&state.events.find(e=>e.id===l.fromEventId),en=l.fromEntryId&&state.entries.find(q=>q.id===l.fromEntryId&&alive(q));return `<div class="hb-log"><span class="num">${d.getMonth()+1}/${d.getDate()}（${DOW[d.getDay()]}）</span><span>${x.kind==='check'?'やった':fmtNum(+l.amount)+esc(unit)}${ev?`<small>予定「${esc(ev.title)}」から</small>`:''}${en?`<small>記録「${esc(en.title||en.body)}」から</small>`:''}</span><button type="button" class="btn-danger hb-del" data-ldel="${l.id}">取り消す</button></div>`}).join(''):'<p class="empty" style="padding:8px 4px">この期間の記録はありません。</p>'}</div>
     ${hevs.length?`<p class="group-label">これからの予定</p><div class="todo-evs" style="margin-bottom:0">${hevs.map(e=>`<button type="button" data-goev="${e.id}"><span class="num">${mdw(e.date)}　${e.time?e.time+(e.endTime?'〜'+endLabel(e):''):'終日'}</span>${icon('chevR')}</button>`).join('')}</div>`:''}
     <div class="stack" style="margin-top:14px"><button type="button" class="btn-primary" id="hd-sch">${icon('clock')}予定に入れる</button><button type="button" class="btn-ghost" id="hd-other">${icon('cal')}別の日に記録する</button><button type="button" class="btn-ghost" id="hd-edit">日課を編集する</button></div>`,
   s=>{
