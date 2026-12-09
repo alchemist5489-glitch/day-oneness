@@ -222,6 +222,23 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .card.snap-card .card-head{margin-bottom:2px}
 .card.snap-card p{font-weight:500;color:var(--fg)}
 .choice.wide{grid-column:1/-1}
+/* 記録の種類：アイコンのタイル */
+.kc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;padding:4px 0 8px}
+.kc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 2px;border-radius:14px;color:var(--fg);min-width:0}
+.kc .ico{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;transition:transform .15s}
+.kc .ico .ic{width:28px;height:28px}
+.kc b{font-size:.86rem;font-weight:700;white-space:nowrap}
+.kc:hover .ico{transform:translateY(-2px)}
+.kc:active .ico{transform:scale(.95)}
+.kc.read .ico{background:var(--read-soft);color:var(--read)}
+.kc.watch .ico{background:var(--watch-soft);color:var(--watch)}
+.kc.play .ico{background:var(--play-soft);color:var(--play)}
+.kc.done .ico{background:var(--done-soft);color:var(--done)}
+.kc.thought .ico{background:var(--thought-soft);color:var(--thought)}
+.kc.ate .ico{background:var(--ate-soft);color:var(--ate)}
+.kc.bought .ico{background:var(--bought-soft);color:var(--bought)}
+@media (min-width:600px){.kc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:360px){.kc .ico{width:56px;height:56px}.kc b{font-size:.8rem}}
 .group-label{margin:14px 0 6px;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.06em}
 .ev-detail{padding:4px 0 14px}
 .ev-detail .big{font-size:1.15rem;font-weight:700;margin:0}
@@ -1122,13 +1139,13 @@ function openSheet(title,body,mount){
 function closeSheet(){sheet.hidden=true;scrim.hidden=true;sheet.innerHTML='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
 function armDelete(btn,fn){btn.addEventListener('click',()=>{if(btn.classList.contains('armed')){fn();return}btn.classList.add('armed');btn.textContent='もう一度押して削除';setTimeout(()=>{if(btn.isConnected){btn.classList.remove('armed');btn.textContent='削除'}},3500)})}
 
-function kindChoices(prefix){return Object.entries(KINDS).map(([k,v])=>`<button type="button" class="choice ${v.cls}" data-${prefix}="${k}"><span class="ico">${icon(v.icon)}</span><span><b>${v.label}</b><small>${v.sub}</small></span></button>`).join('')}
+function kindChoices(prefix){return Object.entries(KINDS).map(([k,v])=>`<button type="button" class="kc ${v.cls}" data-${prefix}="${k}" title="${v.sub}"><span class="ico">${icon(v.icon)}</span><b>${v.label}</b></button>`).join('')}
 
 function openAddChooser(){
-  openSheet('追加',`<div class="choice-grid"><button type="button" class="choice event wide" data-pick="event"><span class="ico">${icon('clock')}</span><span><b>予定</b><small>時刻とタイトルを入れる</small></span></button></div><p class="group-label">記録</p><div class="choice-grid">${kindChoices('pick')}</div>`,
+  openSheet('追加',`<div class="choice-grid"><button type="button" class="choice event wide" data-pick="event"><span class="ico">${icon('clock')}</span><span><b>予定</b><small>時刻とタイトルを入れる</small></span></button></div><p class="group-label">記録</p><div class="kc-grid">${kindChoices('pick')}</div>`,
   s=>$$('[data-pick]',s).forEach(b=>b.onclick=()=>{const k=b.dataset.pick;k==='event'?openEventForm():openEntryForm(k)}));
 }
-function openEntryChooser(){openSheet('記録を追加',`<div class="choice-grid">${kindChoices('pick')}</div>`,s=>$$('[data-pick]',s).forEach(b=>b.onclick=()=>openEntryForm(b.dataset.pick)))}
+function openEntryChooser(){openSheet('記録を追加',`<div class="kc-grid">${kindChoices('pick')}</div>`,s=>$$('[data-pick]',s).forEach(b=>b.onclick=()=>openEntryForm(b.dataset.pick)))}
 
 /* ---------- 時刻ピッカー ---------- */
 const toMin=v=>{const[h,m]=v.split(':').map(Number);return h*60+m};
@@ -1205,7 +1222,7 @@ function openEventActions(id){
     <div class="stack"><button type="button" class="btn-primary" id="a-rec">${icon('plus')}記録にする</button>${lh?`<button type="button" class="btn-ghost" id="a-hab1">${icon('habit')}「${esc(lh.name)}」に記録</button>`:''}<button type="button" class="btn-ghost" id="a-hab">${icon('habit')}${lh?'ほかの日課に記録':'日課に記録'}</button><button type="button" class="btn-ghost" id="a-edit">編集する</button>${td?(td.done?'<p class="hint" style="margin:4px 0 0;text-align:center">もとのToDoは完了済みです</p>':`<button type="button" class="btn-ghost" id="a-todo">${icon('check')}ToDoも完了にする</button>`):''}</div>`,
   s=>{$('#a-edit',s).onclick=()=>openEventForm(e);$('#a-hab',s).onclick=()=>openHabFromEvent(e);const h1=$('#a-hab1',s);if(h1)h1.onclick=()=>recordFromEvent(e,lh);
     const at=$('#a-todo',s);if(at)at.onclick=()=>{td.done=true;td.doneAt=nowIso();upsert(state.reminders,'reminders',td);closeSheet();render();toast('ToDoを完了にしました')};
-    $('#a-rec',s).onclick=()=>openSheet('どの記録にしますか',`<p class="hint" style="margin:0 0 12px">「${esc(e.title)}」を引き継いで記録を書きます。</p><div class="choice-grid">${kindChoices('pick')}</div>`,
+    $('#a-rec',s).onclick=()=>openSheet('どの記録にしますか',`<p class="hint" style="margin:0 0 12px">「${esc(e.title)}」を引き継いで記録を書きます。</p><div class="kc-grid">${kindChoices('pick')}</div>`,
       s2=>$$('[data-pick]',s2).forEach(b=>b.onclick=()=>openEntryForm(b.dataset.pick,null,{date:e.date,title:e.title,fromEventId:e.id})))});
 }
 
