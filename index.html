@@ -222,6 +222,60 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .card.snap-card .card-head{margin-bottom:2px}
 .card.snap-card p{font-weight:500;color:var(--fg)}
 .choice.wide{grid-column:1/-1}
+/* レポート */
+#repList{max-width:720px;margin:0 auto}
+.rp-card{margin-top:14px;padding:14px 16px}
+.rp-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-weight:700;font-size:1rem;font-family:var(--font-head)}
+.rp-h .ic{width:20px;height:20px;color:var(--accent);fill:color-mix(in srgb,var(--accent) 25%,transparent)}
+.rp-txt{margin:0;line-height:1.75;font-size:.92rem;color:var(--fg)}
+.rp-cardh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.rp-cardh b{font-size:1rem;font-family:var(--font-head)}
+.rp-link{display:inline-flex;align-items:center;gap:2px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.rp-link .ic{width:16px;height:16px}
+.rp-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.rp-k{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);min-width:0}
+.rp-k .ico{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+.rp-k .ico .ic{width:19px;height:19px}
+.rp-k b{flex:1;min-width:0;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-k .num{font-weight:700;font-size:1rem}
+.rp-k.read .ico{background:var(--read-soft);color:var(--read)}.rp-k.watch .ico{background:var(--watch-soft);color:var(--watch)}.rp-k.play .ico{background:var(--play-soft);color:var(--play)}.rp-k.done .ico{background:var(--done-soft);color:var(--done)}.rp-k.thought .ico{background:var(--thought-soft);color:var(--thought)}.rp-k.ate .ico{background:var(--ate-soft);color:var(--ate)}.rp-k.bought .ico{background:var(--bought-soft);color:var(--bought)}
+.rp-chart{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;height:170px;margin:6px 0 14px}
+.rp-y{display:flex;flex-direction:column;justify-content:space-between;font-size:.72rem;color:var(--muted);padding-bottom:22px;text-align:right}
+.rp-y span{line-height:0}
+.rp-plot{display:flex;flex-direction:column;min-width:0}
+.rp-area{position:relative;flex:1}
+.rp-area>i{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+.rp-bars{position:absolute;inset:0;display:flex;gap:8px;align-items:flex-end}
+.rp-col{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;min-width:0}
+.rp-bar{position:relative;width:70%;max-width:54px;background:var(--accent);border-radius:5px 5px 2px 2px;min-height:2px}
+.rp-bar em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-size:.72rem;font-weight:700;color:var(--muted)}
+.rp-xl{display:flex;gap:8px;height:22px;align-items:flex-end}
+.rp-xl small{flex:1;text-align:center;font-size:.68rem;color:var(--muted);white-space:nowrap;min-width:0;overflow:hidden}
+.rp-hr{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.rp-hr:last-child{border-bottom:0}
+.rp-hr b{font-size:.9rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:8em}
+.rp-tag{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:700;color:var(--fg);min-width:3.6em}
+.rp-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.rp-tag.ongo::before{background:var(--watch)}
+.rp-tag.goal::before{background:var(--done)}
+.rp-v{font-weight:700;font-size:.86rem;white-space:nowrap;color:var(--hc);justify-self:end}
+.rp-plus{font-weight:700;font-size:.86rem;color:var(--muted)}
+.rp-dots{display:flex;gap:5px;align-items:center}
+.rp-dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--hc) 45%,var(--line));box-sizing:border-box}
+.rp-dots i.on{background:var(--hc);border-color:var(--hc)}
+.rp-dots i.fu{opacity:.4}
+.rp-hr.is-mon{grid-template-columns:auto minmax(0,1fr) auto}
+.rp-hr.is-mon .rp-dots{grid-column:1/-1;grid-row:2;order:5}
+.rp-dots.mon{display:grid;grid-template-columns:repeat(auto-fill,14px);gap:4px}
+.rp-dots.mon i{width:14px;height:14px;border-radius:3px;border:0;background:color-mix(in srgb,var(--hc) 12%,var(--surface-2))}
+.rp-dots.mon i.on{background:var(--hc)}
+.rp-dots.mon i.td{box-shadow:0 0 0 1.5px var(--fg)}
+.rp-gbar{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--hc,var(--accent)) 14%,var(--surface-2));overflow:hidden;min-width:60px}
+.rp-gbar i{display:block;height:100%;border-radius:inherit;background:var(--hc,var(--accent))}
+.rp-gbar.big{height:10px;margin:4px 0 2px}
+.rp-todo{display:flex;align-items:baseline;justify-content:space-between;margin:6px 0 8px;font-size:.9rem;font-weight:700}
+.rp-todo b{font-size:1.5rem}
+@media (max-width:380px){.rp-hr b{max-width:5.5em}.rp-dots{gap:3px}.rp-dots i{width:10px;height:10px}}
 /* ゴールリスト */
 .hv-sec.goal .hv-dot{background:var(--done)}
 .gl-dots{display:inline-grid;grid-template-columns:repeat(10,11px);gap:3px;vertical-align:middle}
@@ -322,12 +376,13 @@ html.has-bgimg .bottom-ui{background:none}
 .nav-b:hover{background:var(--surface-2)}
 .nav-b.is-on{background:var(--accent-soft);color:var(--accent)}
 .nav-add{width:92px;height:46px;border-radius:999px;display:grid;place-items:center;background:var(--accent);color:var(--accent-fg)}
+@media (max-width:440px){.navbar{width:100%;box-sizing:border-box}.nav-b{flex:1 1 0;width:auto;min-width:0}.nav-add{flex:0 0 76px;width:76px}}
 .nav-add .ic{width:22px;height:22px;stroke-width:2.1}
 
 /* 日課・習慣ページ */
 /* ページ全体を左右にめくる：日課｜一日｜ToDo */
 .app{touch-action:pan-y}
-.pages{--pi:1;--pdx:0px;--pg-gap:max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(3,100%);column-gap:var(--pg-gap);align-items:start;touch-action:pan-y}
+.pages{--pi:1;--pdx:0px;--pg-gap:max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(4,100%);column-gap:var(--pg-gap);align-items:start;touch-action:pan-y}
 .pg{min-width:0;transform:translate3d(calc(var(--pi) * (-100% - var(--pg-gap)) + var(--pdx)),var(--py,0px),0);transition:transform .34s cubic-bezier(.2,.85,.25,1)}
 .pages.dragging>.pg{transition:none}
 .pages.dragging,.layout.dragging{user-select:none;-webkit-user-select:none}
@@ -882,6 +937,7 @@ html[data-style="china"] .wk-day.is-sel{box-shadow:inset 0 0 0 1px #d4aa5a}
   </main>
   </div>
   <section class="pg" id="remPage" data-pg="rem" aria-label="ToDoリスト"><div id="remList"></div></section>
+  <section class="pg" id="repPage" data-pg="report" aria-label="レポート"><div id="repList"></div></section>
   </div>
   <section id="setPage" aria-labelledby="setTitle">
     <div class="set-card"><div class="set-head"><button type="button" class="icon-btn" id="setBack" aria-label="戻る"></button><h1 id="setTitle">設定</h1></div>
@@ -890,7 +946,7 @@ html[data-style="china"] .wk-day.is-sel{box-shadow:inset 0 0 0 1px #d4aa5a}
 </div>
 
 <div class="bg-layer" id="bgLayer" hidden><div class="bg-img" id="bgImg"></div></div>
-<div class="bottom-ui"><div class="pg-dots" role="tablist" aria-label="スケジュールと記録の切り替え"><button type="button" role="tab" class="is-on" aria-selected="true" aria-label="スケジュール" data-pane="sched"></button><button type="button" role="tab" aria-selected="false" aria-label="記録" data-pane="rec"></button></div><nav class="navbar" aria-label="ページ"><button type="button" class="nav-b" id="navHab" aria-label="日課・習慣"></button><button type="button" class="nav-b is-on" id="navDay" aria-label="一日のページ"></button><button type="button" class="nav-add" id="navAdd" aria-label="追加"></button><button type="button" class="nav-b" id="navRem" aria-label="ToDoリスト"></button><span class="nav-sp" aria-hidden="true"></span></nav></div>
+<div class="bottom-ui"><div class="pg-dots" role="tablist" aria-label="スケジュールと記録の切り替え"><button type="button" role="tab" class="is-on" aria-selected="true" aria-label="スケジュール" data-pane="sched"></button><button type="button" role="tab" aria-selected="false" aria-label="記録" data-pane="rec"></button></div><nav class="navbar" aria-label="ページ"><button type="button" class="nav-b" id="navHab" aria-label="日課・習慣"></button><button type="button" class="nav-b is-on" id="navDay" aria-label="一日のページ"></button><button type="button" class="nav-add" id="navAdd" aria-label="追加"></button><button type="button" class="nav-b" id="navRem" aria-label="ToDoリスト"></button><button type="button" class="nav-b" id="navRep" aria-label="レポート"></button></nav></div>
 <div class="mv" id="monthView" role="dialog" aria-modal="true" aria-labelledby="mvTitle" hidden>
   <div class="mv-card">
     <div class="mv-head" id="mvHead"><div class="mv-img" id="mvImg"></div><h2 id="mvTitle">月間</h2>
@@ -952,6 +1008,8 @@ const ICONS={
   phonegame:'<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M10 10l4 2-4 2z"/>',
   pcgame:'<rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M9 20h6M12 16v4"/><path d="M8.5 10h3M10 8.5v3M15 10h.01"/>',
   board:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>',
+  report:'<circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6 21 21"/><path d="M8 13.2v-1.6M10.5 13.2V9.6M13 13.2V7.8"/>',
+  spark:'<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/>',
   more:'<circle cx="5.5" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="18.5" cy="12" r=".9"/>'
 };
 const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -997,7 +1055,7 @@ function put(s,o){if(!idb)return;try{idb.transaction(s,'readwrite').objectStore(
 function hardDel(s,id){if(!idb)return;try{idb.transaction(s,'readwrite').objectStore(s).delete(id)}catch(e){}}
 function clearStore(s){return new Promise(res=>{if(!idb)return res();try{const q=idb.transaction(s,'readwrite').objectStore(s).clear();q.onsuccess=()=>res();q.onerror=()=>res()}catch(e){res()}})}
 
-const state={date:today(),view:null,events:[],entries:[],reminders:[],habits:[],habitLogs:[],habView:'week',habAnchor:null,photos:new Map(),meta:{},page:'day',showDone:false,todoFilter:'all'};
+const state={date:today(),view:null,events:[],entries:[],reminders:[],habits:[],habitLogs:[],habView:'week',habAnchor:null,repView:'week',repAnchor:null,photos:new Map(),meta:{},page:'day',showDone:false,todoFilter:'all'};
 function setView(d){const x=parse(d);state.view={y:x.getFullYear(),m:x.getMonth()}}
 function setMeta(k,v){state.meta[k]=v;put('meta',{id:k,value:v})}
 const alive=x=>!x.deletedAt;
@@ -1032,12 +1090,12 @@ function clearSamples(){
 }
 
 /* ---------- 描画 ---------- */
-function render(){autoApplyTemplates(state.date);autoApplySleep(state.date);renderHeader();renderWeek();renderNotice();renderMonthAll();renderSchedule();renderRecords();renderReminders();renderHabits()}
+function render(){autoApplyTemplates(state.date);autoApplySleep(state.date);renderHeader();renderWeek();renderNotice();renderMonthAll();renderSchedule();renderRecords();renderReminders();renderReport();renderHabits()}
 
 function renderHeader(){
   const d=parse(state.date),isT=state.date===today();
-  const pg=state.page,other=pg==='rem'||pg==='habit';$('#openMonth').hidden=other;
-  $('#hdDate').textContent=pg==='rem'?'ToDo':pg==='habit'?'日課・習慣':`${d.getMonth()+1}月${d.getDate()}日`;
+  const pg=state.page,other=pg==='rem'||pg==='habit'||pg==='report';$('#openMonth').hidden=other;
+  $('#hdDate').textContent=pg==='rem'?'ToDo':pg==='habit'?'日課・習慣':pg==='report'?'レポート':`${d.getMonth()+1}月${d.getDate()}日`;
   $('#hdDow').textContent=other?'':DOW[d.getDay()];
   $('#recH').textContent=isT?'今日の記録':`${d.getMonth()+1}/${d.getDate()}の記録`;
   const last=state.meta.lastExport,real=state.entries.some(e=>alive(e)&&!e.sample)||state.events.some(e=>alive(e)&&!e.sample);
@@ -1897,8 +1955,70 @@ function setPane(p){
   if(main.dataset.show===p)return;main.dataset.show=p;
   $$('.pg-dots [data-pane]').forEach(b=>{const on=b.dataset.pane===p;b.classList.toggle('is-on',on);b.setAttribute('aria-selected',on)});
 }
+/* ---------- レポート（週次・月次の振り返り） ---------- */
+function repRange(anchor,view){
+  const a=parse(anchor||today());
+  if(view==='month'){const f=new Date(a.getFullYear(),a.getMonth(),1),t=new Date(a.getFullYear(),a.getMonth()+1,0);return{from:ymd(f),to:ymd(t),days:t.getDate(),label:`${f.getFullYear()}年${f.getMonth()+1}月`}}
+  const f=parse(addDays(ymd(a),-a.getDay())),t=parse(addDays(ymd(f),6));
+  return{from:ymd(f),to:ymd(t),days:7,label:`${f.getMonth()+1}/${f.getDate()}〜${t.getMonth()+1}/${t.getDate()}`};
+}
+const repEntries=(r)=>state.entries.filter(e=>alive(e)&&e.date>=r.from&&e.date<=r.to);
+function repSummary(r,prevR,ents,mon,isCur){
+  const n=ents.length,pn=repEntries(prevR).length,unit=mon?'月':'週',now=isCur?(mon?'今月':'今週'):(mon?'この月':'この週'),prv=mon?'前の月':'前の週';
+  if(!n&&!state.habitLogs.some(l=>alive(l)&&l.date>=r.from&&l.date<=r.to))return `${now}はまだ記録がありません。記録や日課をつけると、ここに振り返りが出ます。`;
+  const out=[];
+  out.push(n?`記録は${n}件${pn?(n>pn?`で、${prv}より${n-pn}件多くなりました。`:n<pn?`で、${prv}より${pn-n}件少なめでした。`:`で、${prv}と同じでした。`):'でした。'}`:`記録はありませんでした。`);
+  if(n){const c={};ents.forEach(e=>c[e.kind]=(c[e.kind]||0)+1);const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];if(top&&KINDS[top[0]]&&top[1]>1)out.push(`いちばん多かったのは「${KINDS[top[0]].label}」（${top[1]}件）。`)}
+  const rt=habits().filter(h=>!isOngo(h)&&!isGoal(h)).map(h=>({h,d:new Set(habLogs(h,r.from,r.to).map(l=>l.date)).size})).sort((a,b)=>b.d-a.d)[0];
+  if(rt&&rt.d)out.push(`日課では「${rt.h.name}」が${rt.d}日。`);
+  const gd=habits().filter(isGoal).filter(h=>{const all=state.habitLogs.filter(l=>alive(l)&&l.habitId===h.id);const before=habVal(h,all.filter(l=>l.date<r.from)),upto=habVal(h,all.filter(l=>l.date<=r.to));return before<h.goal&&upto>=h.goal});
+  if(gd.length)out.push(`「${gd[0].name}」${gd.length>1?`ほか${gd.length-1}件`:''}がゴールに到達しました。`);
+  return out.join('');
+}
+function renderReport(){
+  const el=$('#repList');if(!el)return;
+  const mon=state.repView==='month',r=repRange(state.repAnchor,state.repView),t=today();
+  const prevA=mon?ymd(new Date(parse(r.from).getFullYear(),parse(r.from).getMonth()-1,1)):addDays(r.from,-7),prevR=repRange(prevA,state.repView);
+  const isCur=t>=r.from&&t<=r.to,ents=repEntries(r);
+  let h=`<div class="hv-bar"><div class="hv-seg" role="radiogroup" aria-label="レポートの期間"><button type="button" class="${!mon?'is-on':''}" role="radio" aria-checked="${!mon}" data-rview="week">週間</button><button type="button" class="${mon?'is-on':''}" role="radio" aria-checked="${mon}" data-rview="month">月間</button></div><span class="hv-div"></span>
+    <div class="hv-nav"><button type="button" class="icon-btn" data-rnav="-1" aria-label="前へ">${icon('chevL')}</button><span class="num">${r.label}</span><button type="button" class="icon-btn" data-rnav="1" aria-label="次へ">${icon('chevR')}</button></div></div>
+    ${isCur?'':`<button type="button" class="hb-today" data-rnav="0">${mon?'今月':'今週'}へ戻る</button>`}`;
+  // 記録
+  const cnt={};ents.forEach(e=>cnt[e.kind]=(cnt[e.kind]||0)+1);
+  const kgrid=`<div class="rp-kinds">${Object.entries(KINDS).map(([k,v])=>`<div class="rp-k ${v.cls}"><span class="ico">${icon(v.icon)}</span><b>${v.label}</b><span class="num">${cnt[k]||0}</span></div>`).join('')}</div>`;
+  let chart='';
+  if(mon){const f=parse(r.from),ws=addDays(r.from,-f.getDay()),weeks=[];for(let w=ws;w<=r.to;w=addDays(w,7)){const a=w<r.from?r.from:w,b=addDays(w,6)>r.to?r.to:addDays(w,6);weeks.push({a,n:ents.filter(e=>e.date>=a&&e.date<=b).length})}
+    const mx=Math.max(4,...weeks.map(w=>w.n)),step=Math.ceil(mx/4),top=step*4;
+    chart=`<div class="rp-chart" role="img" aria-label="週ごとの記録数"><div class="rp-y">${[4,3,2,1,0].map(i=>`<span class="num">${i*step}</span>`).join('')}</div><div class="rp-plot"><div class="rp-area">${[4,3,2,1,0].map(i=>`<i style="bottom:${i*25}%"></i>`).join('')}<div class="rp-bars">${weeks.map(w=>`<div class="rp-col"><span class="rp-bar" style="height:${w.n/top*100}%"><em class="num">${w.n||''}</em></span></div>`).join('')}</div></div><div class="rp-xl">${weeks.map(w=>{const d=parse(w.a);return `<small class="num">${d.getMonth()+1}/${d.getDate()}〜</small>`}).join('')}</div></div></div>`}
+  h+=`<div class="hb-card rp-card"><div class="rp-cardh"><b>記録</b><button type="button" class="rp-link num" data-rgo="day">${ents.length}件${icon('chevR')}</button></div>${chart}${kgrid}</div>`;
+  // 日課・継続・ゴール
+  const hs=habits();
+  if(hs.length){
+    const row=x=>{const logs=habLogs(x,r.from,r.to),v=habVal(x,logs),unit=esc(x.unit||HAB_KINDS[x.kind].unit);
+      if(isGoal(x)){const all=state.habitLogs.filter(l=>alive(l)&&l.habitId===x.id),cur=habVal(x,all.filter(l=>l.date<=r.to)),g=+x.goal||1,pc=Math.min(100,cur/g*100);
+        if(habVal(x,all.filter(l=>l.date<r.from))>=g)return '';
+        return `<div class="rp-hr" style="--hc:${hcol(x.color)}"><span class="rp-tag goal">ゴール</span><b>${esc(x.name)}</b><span class="rp-gbar"><i style="width:${pc}%"></i></span><span class="num rp-v">${fmtNum(cur)}/${fmtNum(g)}${unit}</span></div>`}
+      if(isOngo(x)){const tot=habVal(x,state.habitLogs.filter(l=>alive(l)&&l.habitId===x.id&&l.date<=r.to));
+        return `<div class="rp-hr" style="--hc:${hcol(x.color)}"><span class="rp-tag ongo">継続</span><b>${esc(x.name)}</b><span class="num rp-plus">${v?'+'+fmtNum(v)+unit:'—'}</span><span class="num rp-v">累計${fmtNum(tot)}${unit}</span></div>`}
+      const days=new Set(logs.map(l=>l.date)),tg=habTarget(x,r);
+      let dots='';for(let i=0;i<r.days;i++){const d=addDays(r.from,i);dots+=`<i class="${days.has(d)?'on':''}${d===t?' td':''}${d>t?' fu':''}"></i>`}
+      return `<div class="rp-hr routine${mon?' is-mon':''}" style="--hc:${hcol(x.color)}"><span class="rp-tag">日課</span><b>${esc(x.name)}</b><span class="rp-dots${mon?' mon':''}" aria-hidden="true">${dots}</span><span class="num rp-v">${x.kind==='check'?days.size+'日':fmtNum(v)+(tg?'/'+tg:'')+unit}</span></div>`};
+    const rows=[...hs.filter(x=>!isOngo(x)&&!isGoal(x)),...hs.filter(isOngo),...hs.filter(isGoal)].map(row).filter(Boolean).join('');
+    h+=`<div class="hb-card rp-card"><div class="rp-cardh"><b>日課・継続・ゴール</b><button type="button" class="rp-link" data-rgo="habit">${icon('chevR')}</button></div>${rows||'<p class="empty hb-empty">この期間の対象はありません。</p>'}</div>`;
+  }
+  // ToDo
+  const rem=state.reminders.filter(alive),dn=rem.filter(x=>x.done&&x.doneAt&&x.doneAt.slice(0,10)>=r.from&&x.doneAt.slice(0,10)<=r.to).length,un=rem.filter(x=>!x.done).length,tot=dn+un,pc=tot?Math.round(dn/tot*100):0;
+  h+=`<div class="hb-card rp-card"><div class="rp-cardh"><b>ToDo</b><button type="button" class="rp-link" data-rgo="rem">未完了 ${un}件${icon('chevR')}</button></div>
+    <div class="rp-todo"><span><b class="num">${dn}</b> / <span class="num">${tot}</span> 完了</span><span class="num">${pc}%</span></div><span class="rp-gbar big"><i style="width:${pc}%"></i></span></div>`;
+  el.innerHTML=h;
+}
+$('#repList').addEventListener('click',e=>{const b=e.target.closest('[data-rview],[data-rnav],[data-rgo]');if(!b)return;const ds=b.dataset;
+  if(ds.rview){state.repView=ds.rview;renderReport();return}
+  if(ds.rnav!==undefined){const n=+ds.rnav,a=parse(state.repAnchor||today());if(n===0)state.repAnchor=null;else if(state.repView==='month')state.repAnchor=ymd(new Date(a.getFullYear(),a.getMonth()+n,1));else state.repAnchor=addDays(ymd(a),7*n);renderReport();return}
+  if(ds.rgo)setPage(ds.rgo)});
+
 /* 左右スワイプ：日課｜（スマホはスケジュール｜記録）｜ToDo を地続きにめくる */
-const PAGES=['habit','day','rem'],pagesEl=$('#pages'),appEl=$('.app');
+const PAGES=['habit','day','rem','report'],pagesEl=$('#pages'),appEl=$('.app');
 function noSwipeAt(el){
   for(let n=el;n&&n!==appEl;n=n.parentElement){
     if(n.matches&&n.matches('input,select,textarea,[contenteditable],.hb-cropbox,[data-noswipe]'))return true;
@@ -1921,7 +2041,7 @@ function noSwipeAt(el){
       if(inner){d.mode='inner';main.classList.add('dragging')}
       else{d.mode='page';d.to=PAGES[i+(dx<0?1:-1)]||null;pagesEl.classList.add('dragging');
         if(d.to){const n=pgOf(d.to);n.style.setProperty('--py',window.scrollY+'px');n.classList.add('peek');
-          if(d.to==='day'&&d.phone)setPane(state.page==='rem'?'rec':'sched')}}}
+          if(d.to==='day'&&d.phone)setPane(state.page==='rem'||state.page==='report'?'rec':'sched')}}}
     if(d.dir!=='h')return;
     if(d.mode==='inner'){d.dx=dx;main.style.setProperty('--px',dx+'px');return}
     d.dx=d.to?dx:dx*.25;pagesEl.style.setProperty('--pdx',d.dx+'px')});
@@ -2183,12 +2303,12 @@ function setPage(p,swiped){
   if(state.page===p){if(p==='day'&&state.date!==today())go(today());return}
   const prev=state.page,sy=window.scrollY;
   state.page=p;document.documentElement.dataset.page=p;
-  [['navHab','habit'],['navDay','day'],['navRem','rem']].forEach(([id,v])=>{const b=$('#'+id),on=v===p;b.classList.toggle('is-on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  [['navHab','habit'],['navDay','day'],['navRem','rem'],['navRep','report']].forEach(([id,v])=>{const b=$('#'+id),on=v===p;b.classList.toggle('is-on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   renderHeader();
   const pi=PAGES.indexOf(p);
   if(pi<0||PAGES.indexOf(prev)<0){$$('.pg').forEach(x=>{x.classList.toggle('is-cur',x.dataset.pg===p);x.classList.remove('peek');x.style.removeProperty('--py')});if(pi>=0){pagesEl.classList.add('dragging');pagesEl.style.setProperty('--pi',pi);pagesEl.style.setProperty('--pdx','0px');pagesEl.offsetWidth;pagesEl.classList.remove('dragging')}window.scrollTo(0,0);return}
   const o=$(`.pg[data-pg="${prev}"]`),n=$(`.pg[data-pg="${p}"]`);
-  if(!swiped&&p==='day'&&window.innerWidth<600)setPane(prev==='rem'?'rec':'sched');
+  if(!swiped&&p==='day'&&window.innerWidth<600)setPane(prev==='rem'||prev==='report'?'rec':'sched');
   clearTimeout(pgTimer);
   $$('.pg').forEach(x=>{if(x!==o&&x!==n){x.classList.remove('is-cur','peek');x.style.removeProperty('--py')}});
   /* 古いページは今の位置のまま流し、新しいページは上から表示 */
@@ -2202,6 +2322,8 @@ function setPage(p,swiped){
 $('#navDay').onclick=()=>setPage('day');
 $('#navRem').onclick=()=>setPage('rem');
 $('#navHab').onclick=()=>setPage('habit');
+$('#navRep').onclick=()=>setPage('report');
+$('#navRep').innerHTML=icon('report');
 $('#navAdd').onclick=()=>{if(state.page==='rem')return openReminderForm();if(state.page==='habit')return openHabitForm();if(window.innerWidth<600)return main.dataset.show==='rec'?openEntryChooser():openEventForm();openAddChooser()};
 $('#habList').addEventListener('click',e=>{const t=e.target.closest('[data-hview],[data-hnav],[data-hact],[data-hnum],[data-hab],[data-hadd]');if(!t)return;const ds=t.dataset;
   if(ds.hadd!==undefined){openHabitForm(null,ds.hadd||'routine');return}
