@@ -919,7 +919,7 @@ html[data-style="china"] .wk-day.is-sel{box-shadow:inset 0 0 0 1px #d4aa5a}
   </header>
 
   <div class="pages" id="pages">
-  <section class="pg" id="habPage" data-pg="habit" aria-label="日課・習慣"><div id="habList"></div></section>
+  <section class="pg" id="habPage" data-pg="habit" aria-label="Progress（日課・継続・ゴール）"><div id="habList"></div></section>
   <div class="pg is-cur" id="dayPage" data-pg="day">
   <nav class="week" id="week" aria-label="週"></nav>
   <div id="notice"></div>
@@ -946,7 +946,7 @@ html[data-style="china"] .wk-day.is-sel{box-shadow:inset 0 0 0 1px #d4aa5a}
 </div>
 
 <div class="bg-layer" id="bgLayer" hidden><div class="bg-img" id="bgImg"></div></div>
-<div class="bottom-ui"><div class="pg-dots" role="tablist" aria-label="スケジュールと記録の切り替え"><button type="button" role="tab" class="is-on" aria-selected="true" aria-label="スケジュール" data-pane="sched"></button><button type="button" role="tab" aria-selected="false" aria-label="記録" data-pane="rec"></button></div><nav class="navbar" aria-label="ページ"><button type="button" class="nav-b" id="navHab" aria-label="日課・習慣"></button><button type="button" class="nav-b is-on" id="navDay" aria-label="一日のページ"></button><button type="button" class="nav-add" id="navAdd" aria-label="追加"></button><button type="button" class="nav-b" id="navRem" aria-label="ToDoリスト"></button><button type="button" class="nav-b" id="navRep" aria-label="レポート"></button></nav></div>
+<div class="bottom-ui"><div class="pg-dots" role="tablist" aria-label="スケジュールと記録の切り替え"><button type="button" role="tab" class="is-on" aria-selected="true" aria-label="スケジュール" data-pane="sched"></button><button type="button" role="tab" aria-selected="false" aria-label="記録" data-pane="rec"></button></div><nav class="navbar" aria-label="ページ"><button type="button" class="nav-b" id="navHab" aria-label="Progress"></button><button type="button" class="nav-b is-on" id="navDay" aria-label="一日のページ"></button><button type="button" class="nav-add" id="navAdd" aria-label="追加"></button><button type="button" class="nav-b" id="navRem" aria-label="ToDoリスト"></button><button type="button" class="nav-b" id="navRep" aria-label="レポート"></button></nav></div>
 <div class="mv" id="monthView" role="dialog" aria-modal="true" aria-labelledby="mvTitle" hidden>
   <div class="mv-card">
     <div class="mv-head" id="mvHead"><div class="mv-img" id="mvImg"></div><h2 id="mvTitle">月間</h2>
@@ -1095,7 +1095,7 @@ function render(){autoApplyTemplates(state.date);autoApplySleep(state.date);rend
 function renderHeader(){
   const d=parse(state.date),isT=state.date===today();
   const pg=state.page,other=pg==='rem'||pg==='habit'||pg==='report';$('#openMonth').hidden=other;
-  $('#hdDate').textContent=pg==='rem'?'ToDo':pg==='habit'?'日課・習慣':pg==='report'?'レポート':`${d.getMonth()+1}月${d.getDate()}日`;
+  $('#hdDate').textContent=pg==='rem'?'ToDo':pg==='habit'?'Progress':pg==='report'?'レポート':`${d.getMonth()+1}月${d.getDate()}日`;
   $('#hdDow').textContent=other?'':DOW[d.getDay()];
   $('#recH').textContent=isT?'今日の記録':`${d.getMonth()+1}/${d.getDate()}の記録`;
   const last=state.meta.lastExport,real=state.entries.some(e=>alive(e)&&!e.sample)||state.events.some(e=>alive(e)&&!e.sample);
@@ -2004,7 +2004,7 @@ function renderReport(){
       let dots='';for(let i=0;i<r.days;i++){const d=addDays(r.from,i);dots+=`<i class="${days.has(d)?'on':''}${d===t?' td':''}${d>t?' fu':''}"></i>`}
       return `<div class="rp-hr routine${mon?' is-mon':''}" style="--hc:${hcol(x.color)}"><span class="rp-tag">日課</span><b>${esc(x.name)}</b><span class="rp-dots${mon?' mon':''}" aria-hidden="true">${dots}</span><span class="num rp-v">${x.kind==='check'?days.size+'日':fmtNum(v)+(tg?'/'+tg:'')+unit}</span></div>`};
     const rows=[...hs.filter(x=>!isOngo(x)&&!isGoal(x)),...hs.filter(isOngo),...hs.filter(isGoal)].map(row).filter(Boolean).join('');
-    h+=`<div class="hb-card rp-card"><div class="rp-cardh"><b>日課・継続・ゴール</b><button type="button" class="rp-link" data-rgo="habit">${icon('chevR')}</button></div>${rows||'<p class="empty hb-empty">この期間の対象はありません。</p>'}</div>`;
+    h+=`<div class="hb-card rp-card"><div class="rp-cardh"><b>Progress</b><button type="button" class="rp-link" data-rgo="habit" aria-label="Progressを開く">${icon('chevR')}</button></div>${rows||'<p class="empty hb-empty">この期間の対象はありません。</p>'}</div>`;
   }
   // ToDo
   const rem=state.reminders.filter(alive),dn=rem.filter(x=>x.done&&x.doneAt&&x.doneAt.slice(0,10)>=r.from&&x.doneAt.slice(0,10)<=r.to).length,un=rem.filter(x=>!x.done).length,tot=dn+un,pc=tot?Math.round(dn/tot*100):0;
