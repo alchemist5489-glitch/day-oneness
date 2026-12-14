@@ -424,7 +424,10 @@ html.has-bgimg .bottom-ui{background:none}
 .hv-sech .hv-add{flex:none}
 .hv-sech h3{white-space:nowrap;margin:0;font-size:1.12rem;font-weight:700;font-family:var(--font-head)}
 .hv-sech small{color:var(--muted);font-size:.78rem;font-weight:700;margin-left:4px}
-.hv-add{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:.84rem;font-weight:700;color:var(--fg);padding:7px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.hv-add{margin-left:6px;display:inline-flex;align-items:center;gap:3px;font-size:.86rem;font-weight:700;color:var(--accent);padding:4px 6px;border:0;border-radius:8px;background:none!important}
+.hv-add:hover{background:var(--accent-soft)!important}
+@media (max-width:599px){.hv-add{display:none}}
+@media (max-width:440px){.hv-seg button{padding:8px 13px}.hv-nav .icon-btn{width:28px}.hv-nav .num{font-size:.9rem}.hv-div{margin:6px 2px}}
 .hv-add .ic{width:15px;height:15px}
 .hb-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;padding:2px 16px}
 .hv-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;row-gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
@@ -2161,9 +2164,9 @@ function renderHabits(){
       <div class="hv-right"><span class="hv-num num">${num}</span><div class="hv-btns">${btn}</div></div>${grid}</div>`};
   const sec=(key,title,sub,empty)=>{let arr=list.filter(x=>(isGoal(x)?'goal':isOngo(x)?'ongoing':'routine')===key);
     if(key==='goal'){const dn=arr.filter(x=>habTotal(x)>=(+x.goal||1)),act=arr.filter(x=>!dn.includes(x));
-      return `<section class="hv-sec goal"><div class="hv-sech"><i class="hv-dot"></i><h3>${title}</h3><small>${sub}</small><button type="button" class="hv-add" data-hadd="${key}" aria-label="${title}に追加">${icon('plus')}追加</button></div>
+      return `<section class="hv-sec goal"><div class="hv-sech"><i class="hv-dot"></i><h3>${title}</h3><button type="button" class="hv-add" data-hadd="${key}" aria-label="${title}に追加">${icon('plus')}追加</button></div>
       <div class="hb-card">${act.length?act.map(row).join(''):`<p class="empty hb-empty">${empty}</p>`}</div>${dn.length?`<details class="gl-done"><summary>達成済み（${dn.length}）</summary><div class="hb-card">${dn.map(row).join('')}</div></details>`:''}</section>`}
-    return `<section class="hv-sec${key==='ongoing'?' ongo':''}"><div class="hv-sech"><i class="hv-dot"></i><h3>${title}</h3><small>${sub}</small><button type="button" class="hv-add" data-hadd="${key}" aria-label="${title}に追加">${icon('plus')}追加</button></div>
+    return `<section class="hv-sec${key==='ongoing'?' ongo':''}"><div class="hv-sech"><i class="hv-dot"></i><h3>${title}</h3><button type="button" class="hv-add" data-hadd="${key}" aria-label="${title}に追加">${icon('plus')}追加</button></div>
       <div class="hb-card">${arr.length?arr.map(row).join(''):`<p class="empty hb-empty">${empty}</p>`}</div></section>`};
   h+=sec('routine','日課リスト',`${pl}の記録`,'日課はまだありません。「追加」から作れます。')+sec('ongoing','継続リスト','これまでの累計','継続中のものはまだありません。ドラマやゲーム、長く続けている作業などを追加できます。')+sec('goal','ゴールリスト','ゴールまで','ゴールを決めたものはまだありません。本のページ数やゲームのクリア時間などを追加できます。');
   el.innerHTML=h;
