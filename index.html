@@ -64,6 +64,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 /* ヘッダー */
 .topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 12px}
 .hd-date{display:flex;align-items:baseline;gap:10px;min-width:0}
+.hd-back{align-self:center;position:relative;top:4px;margin-left:8px;font-size:.72rem;font-weight:700;color:var(--accent);padding:3px 11px;white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:999px}
+html.has-bgimg .hd-back{background:color-mix(in srgb,var(--surface) var(--panel-a,100%),transparent)}
 .hd-date h1{margin:0;font-size:1.6rem;font-weight:700;letter-spacing:.01em;white-space:nowrap}
 .dow{color:var(--muted);font-weight:500}
 .today-pill{align-self:center;margin-left:4px;font-size:.8rem;font-weight:700;line-height:1;padding:8px 16px;border-radius:999px;letter-spacing:.04em;white-space:nowrap;background:var(--accent-soft);color:var(--accent)}
@@ -78,13 +80,18 @@ button{cursor:pointer;background:none;border:0;padding:0}
 @media (min-width:1024px){.only-sm{display:none!important}}
 
 /* 週ストリップ（M） */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px;margin-bottom:12px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px;margin-bottom:12px}
 @media (min-width:600px){.week{gap:4px;padding:8px}}
 @media (min-width:1024px){.week{display:none}}
 .wk-day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 7px;border-radius:var(--r-sm);color:var(--muted)}
 .wk-day b{font-size:1.15rem;color:var(--fg);font-weight:700}
 .wk-day small{font-size:.72rem}
 .wk-day:hover{background:var(--surface-2)}
+/* 週ストリップ：左右スワイプで前後の週へ（試作） */
+.week{overflow:hidden;touch-action:pan-y;--wx:0px}
+.week>.wk-day{transform:translate3d(var(--wx),0,0)}
+
+.week.wk-anim>.wk-day{transition:transform .22s cubic-bezier(.2,.85,.25,1)}
 .wk-day.is-sel{background:var(--accent);color:var(--accent-fg)}
 .wk-day.is-sel b{color:var(--accent-fg)}
 .dots{display:flex;gap:3px;height:5px}
@@ -931,6 +938,7 @@ html[data-style="china"] .wk-day.is-sel{box-shadow:inset 0 0 0 1px #d4aa5a}
     <div class="hd-date">
       <h1 id="hdDate" class="num">11月24日</h1>
       <span id="hdDow" class="dow">火</span>
+      <button type="button" id="hdBack" class="hd-back" hidden>今週に戻る</button>
     </div>
     <div class="hd-actions">
       <button class="icon-btn" id="openMonth" type="button" aria-label="月間カレンダー"></button>
@@ -941,7 +949,7 @@ html[data-style="china"] .wk-day.is-sel{box-shadow:inset 0 0 0 1px #d4aa5a}
   <div class="pages" id="pages">
   <section class="pg" id="habPage" data-pg="habit" aria-label="Progress（日課・継続・ゴール）"><div id="habList"></div></section>
   <div class="pg is-cur" id="dayPage" data-pg="day">
-  <nav class="week" id="week" aria-label="週"></nav>
+  <nav class="week" id="week" aria-label="週（左右にスワイプで前後の週へ）" data-noswipe></nav>
   <div id="notice"></div>
 
   <main class="layout" data-show="sched">
@@ -1117,6 +1125,7 @@ function renderHeader(){
   const pg=state.page,other=pg==='rem'||pg==='habit'||pg==='report';$('#openMonth').hidden=other;
   $('#hdDate').textContent=pg==='rem'?'ToDo':pg==='habit'?'Progress':pg==='report'?'レポート':`${d.getMonth()+1}月${d.getDate()}日`;
   $('#hdDow').textContent=other?'':DOW[d.getDay()];
+  {const t=today(),tws=addDays(t,-parse(t).getDay()),ws=addDays(state.date,-d.getDay()),b=$('#hdBack');b.hidden=other||ws===tws;if(!b.hidden)b.textContent='今週へ戻る'}
   $('#recH').textContent=isT?'今日の記録':`${d.getMonth()+1}/${d.getDate()}の記録`;
   const last=state.meta.lastExport,real=state.entries.some(e=>alive(e)&&!e.sample)||state.events.some(e=>alive(e)&&!e.sample);
   const stale=!last||(Date.now()-new Date(last).getTime())>14*864e5;
@@ -1126,9 +1135,28 @@ function renderHeader(){
 function renderWeek(){
   const d=parse(state.date),start=addDays(state.date,-d.getDay()),{ev,en}=marks();let h='';
   for(let i=0;i<7;i++){const s=addDays(start,i),x=parse(s);
-    h+=`<button type="button" class="wk-day${s===state.date?' is-sel':''}" data-date="${s}" aria-label="${x.getMonth()+1}月${x.getDate()}日"><small>${DOW[x.getDay()]}</small><b class="num">${x.getDate()}</b>${s===today()?'<span class="tdy">today</span>':''}<span class="dots">${ev.has(s)?'<i class="dot ev"></i>':''}${en.has(s)?'<i class="dot en"></i>':''}</span></button>`}
+    h+=`<button type="button" class="wk-day${s===state.date?' is-sel':''}" style="grid-column:${i+1};grid-row:1" data-date="${s}" aria-label="${x.getMonth()+1}月${x.getDate()}日"><small>${DOW[x.getDay()]}</small><b class="num">${x.getDate()}</b>${s===today()?'<span class="tdy">today</span>':'<span class="tdy" aria-hidden="true" style="visibility:hidden">today</span>'}<span class="dots">${ev.has(s)?'<i class="dot ev"></i>':''}${en.has(s)?'<i class="dot en"></i>':''}</span></button>`}
   $('#week').innerHTML=h;
 }
+
+(()=>{const wk=$('#week');let d=null,busy=false,sup=false;
+  const setX=v=>wk.style.setProperty('--wx',v);
+  wk.addEventListener('pointerdown',e=>{if(busy||e.button>0)return;d={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),dir:null,dx:0}});
+  wk.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(!d.dir){if(Math.hypot(dx,dy)<8)return;d.dir=Math.abs(dx)>Math.abs(dy)*1.2?'h':'v';if(d.dir==='h'){try{wk.setPointerCapture(e.pointerId)}catch(_){}wk.classList.remove('wk-anim')}}
+    if(d.dir!=='h')return;d.dx=dx;setX(dx+'px')});
+  const end=e=>{if(!d||e.pointerId!==d.id)return;const q=d;d=null;if(q.dir!=='h')return;
+    sup=true;setTimeout(()=>{sup=false},0);
+    const w=wk.clientWidth||320,v=Math.abs(q.dx)/Math.max(1,performance.now()-q.t),go1=Math.abs(q.dx)>w*.22||(Math.abs(q.dx)>30&&v>.45);
+    wk.classList.add('wk-anim');
+    if(!go1){setX('0px');return}
+    const dir=q.dx<0?1:-1;busy=true;setX(`${-dir*w}px`);
+    setTimeout(()=>{wk.classList.remove('wk-anim');go(addDays(state.date,7*dir));setX(`${dir*w}px`);wk.offsetWidth;wk.classList.add('wk-anim');setX('0px');setTimeout(()=>{busy=false},230)},200)};
+  wk.addEventListener('pointerup',end);wk.addEventListener('pointercancel',end);
+  wk.addEventListener('click',e=>{if(sup){e.stopPropagation();e.preventDefault();return}},true);
+})();
+
+$('#hdBack').onclick=()=>go(today());
 
 function renderNotice(){
   let h='';
