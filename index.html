@@ -240,6 +240,35 @@ html.has-bgimg .hd-back{background:color-mix(in srgb,var(--surface) var(--panel-
 .rp-link{display:inline-flex;align-items:center;gap:2px;font-size:.86rem;font-weight:700;color:var(--muted)}
 .rp-link .ic{width:16px;height:16px}
 .rp-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+.sheet.is-search{height:min(86vh,760px);display:flex;flex-direction:column}
+.sheet.is-search .sheet-body{flex:1;display:flex;flex-direction:column;min-height:0}
+@media (min-width:600px){.sheet.is-search{top:auto;bottom:0;transform:translateX(-50%);width:min(720px,94vw);border-radius:18px 18px 0 0;animation:upc .22s ease-out}}
+@keyframes upc{from{transform:translate(-50%,40px);opacity:.6}}
+.sr-box{display:flex;align-items:center;gap:8px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface-2)}
+.sr-box:focus-within{border-color:var(--accent)}
+.sr-ic .ic{width:19px;height:19px;color:var(--muted)}
+.sr-box input{flex:1;min-width:0;border:0;background:none;padding:11px 0;font-size:1rem;color:var(--fg);outline:none}
+.sr-box input::-webkit-search-cancel-button{display:none}
+.sr-clear{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--muted)}
+.sr-clear .ic{width:16px;height:16px}
+.sr-filters{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;flex:none}
+.sr-filters:empty{padding:4px 0}
+.sr-filters .num{margin-left:4px;opacity:.7;font-size:.78em}
+.sr-res{flex:1;overflow:auto;margin:6px -4px 0;padding:0 4px}
+.sr-empty{color:var(--muted);font-size:.88rem;line-height:1.7;text-align:center;padding:28px 8px}
+.sr-item{display:flex;align-items:flex-start;gap:12px;width:100%;padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;color:var(--fg)}
+.sr-date{width:3.2em;flex:none;display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:.86rem;line-height:1.25;padding-top:2px}
+.sr-date small{font-size:.68rem;color:var(--muted);font-weight:500}
+.sr-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sr-tags{display:flex;align-items:center;gap:6px;min-width:0}
+.sr-tags small{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-tag{flex:none;font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.sr-tag.event{background:var(--accent-soft);color:var(--accent)}
+.sr-tag.todo{background:color-mix(in srgb,var(--accent) 10%,var(--surface-2));color:var(--fg)}
+.sr-tag.read{background:var(--read-soft);color:var(--read)}.sr-tag.watch{background:var(--watch-soft);color:var(--watch)}.sr-tag.play{background:var(--play-soft);color:var(--play)}.sr-tag.done{background:var(--done-soft);color:var(--done)}.sr-tag.thought{background:var(--thought-soft);color:var(--thought)}.sr-tag.ate{background:var(--ate-soft);color:var(--ate)}.sr-tag.bought{background:var(--bought-soft);color:var(--bought)}
+.sr-main b{font-size:.94rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-sub{font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-main mark{background:color-mix(in srgb,var(--accent) 22%,transparent);color:inherit;border-radius:3px;padding:0 1px}
 .rp-items{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface)}
 .rp-item{display:flex;align-items:center;gap:12px;padding:10px 12px;text-align:left;color:var(--fg);border-top:1px solid var(--line);min-width:0}
 .rp-item:first-child{border-top:0}
@@ -1038,6 +1067,7 @@ const ICONS={
   board:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/>',
   report:'<circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6 21 21"/><path d="M8 13.2v-1.6M10.5 13.2V9.6M13 13.2V7.8"/>',
   spark:'<path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   more:'<circle cx="5.5" cy="12" r=".9"/><circle cx="12" cy="12" r=".9"/><circle cx="18.5" cy="12" r=".9"/>'
 };
 const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
@@ -1277,14 +1307,15 @@ function renderRecords(){
 /* ---------- シート ---------- */
 const sheet=$('#sheet'),scrim=$('#scrim');let lastFocus=null;
 function openSheet(title,body,mount){
-  lastFocus=document.activeElement;
+  if(!sheet.hidden&&sheet.classList.contains('is-search')||sheet.hidden)lastFocus=sheet.hidden?document.activeElement:lastFocus;sheet.className='sheet';
   sheet.innerHTML=`<div class="sheet-head"><h2 id="sheetTitle">${title}</h2><button type="button" class="icon-btn" data-close aria-label="閉じる">${icon('close')}</button></div><div class="sheet-body">${body}</div>`;
   sheet.setAttribute('aria-labelledby','sheetTitle');sheet.hidden=false;scrim.hidden=false;
   if(mount)mount(sheet);
   /* data-nofocus の画面では入力欄に自動で合わせない（スマホでキーボードが開いて一覧が隠れるため） */
   const f=sheet.querySelector('[data-nofocus]')?null:sheet.querySelector('input:not([type=radio]):not([type=file]),textarea,.choice,.btn-primary');(f||sheet.querySelector('[data-close]')).focus({preventScroll:true});
 }
-function closeSheet(){sheet.hidden=true;scrim.hidden=true;sheet.innerHTML='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+let srchBack=false;
+function closeSheet(){const back=srchBack;srchBack=false;if(back){sheet.className='sheet';sheet.innerHTML='';setTimeout(openSearch,0);return}sheet.className='sheet';sheet.hidden=true;scrim.hidden=true;sheet.innerHTML='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
 function armDelete(btn,fn){btn.addEventListener('click',()=>{if(btn.classList.contains('armed')){fn();return}btn.classList.add('armed');btn.textContent='もう一度押して削除';setTimeout(()=>{if(btn.isConnected){btn.classList.remove('armed');btn.textContent='削除'}},3500)})}
 
 function kindChoices(prefix){return Object.entries(KINDS).map(([k,v])=>`<button type="button" class="kc ${v.cls}" data-${prefix}="${k}" title="${v.sub}"><span class="ico">${icon(v.icon)}</span><b>${v.label}</b></button>`).join('')}
@@ -2075,6 +2106,45 @@ function openRepKind(kind){
   s=>$$('[data-rent]',s).forEach(b=>b.onclick=()=>{const e=state.entries.find(x=>x.id===b.dataset.rent);if(e)openEntryForm(e.kind,e)}));
 }
 
+/* ---------- 検索（レポート画面の＋が検索ボタンに変わる） ---------- */
+const normQ=t=>String(t||'').normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/\s+/g,' ');
+function hlText(text,q){const t=String(text||'');if(!q)return esc(t);const nt=normQ(t);
+  // 正規化しても文字数が変わらない範囲で位置を合わせる（ずれる場合は強調なし）
+  if(nt.length!==t.length)return esc(t);const i=nt.indexOf(q);if(i<0)return esc(t);return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+function searchAll(qRaw){
+  const q=normQ(qRaw).trim();if(!q)return[];const hit=(...xs)=>xs.some(x=>normQ(x).includes(q));const out=[];
+  state.events.filter(alive).forEach(e=>{if(hit(e.title,e.memo))out.push({type:'event',date:e.date,id:e.id,title:e.title,sub:e.memo,label:'予定',meta:e.time?e.time:e.tbd?'時間未定':'終日'})});
+  state.entries.filter(alive).forEach(e=>{const k=KINDS[e.kind];if(!k)return;const c=isMedia(e.kind)&&catById(e.categoryId),nt=isMedia(e.kind)?numText(e).replace(/<[^>]+>/g,''):'';
+    if(hit(e.title,e.body,c&&c.name,e.progress,nt))out.push({type:'entry',date:e.date,id:e.id,kind:e.kind,cls:k.cls,title:isMedia(e.kind)?e.title:e.body,sub:isMedia(e.kind)?e.body:'',label:k.label,meta:[c&&c.name,nt].filter(Boolean).join('・')})});
+  state.reminders.filter(alive).forEach(r=>{if(hit(r.title,r.memo))out.push({type:'todo',date:(r.doneAt||r.createdAt||'').slice(0,10),id:r.id,title:r.title,sub:r.memo,label:'ToDo',meta:r.done?'完了':'未完了'})});
+  habits().forEach(h=>{if(hit(h.name,h.unit))out.push({type:'habit',date:'',id:h.id,title:h.name,sub:'',label:isGoal(h)?'ゴール':isOngo(h)?'継続':'日課',meta:habSubTag(h).replace(/<[^>]+>/g,'')})});
+  return out.sort((a,b)=>a.type==='habit'&&b.type!=='habit'?-1:b.type==='habit'&&a.type!=='habit'?1:a.date<b.date?1:a.date>b.date?-1:0);
+}
+let srchQ='',srchF='all';
+function openSearch(){
+  openSheet('検索',`<div class="sr-box"><span class="sr-ic">${icon('search')}</span><input id="sr-q" type="search" enterkeyhint="search" autocomplete="off" placeholder="予定・記録・ToDo・Progressを検索" value="${esc(srchQ)}" aria-label="検索する言葉"><button type="button" class="sr-clear" id="sr-clear" aria-label="入力を消す" hidden>${icon('close')}</button></div>
+    <div class="sr-filters" id="sr-f" role="radiogroup" aria-label="絞り込み"></div><div class="sr-res" id="sr-res" aria-live="polite"></div>`,
+  s=>{s.classList.add('is-search');const inp=$('#sr-q',s);
+    const draw=()=>{srchQ=inp.value;$('#sr-clear',s).hidden=!srchQ;const q=normQ(srchQ).trim(),all=searchAll(srchQ);
+      const types=[['all','すべて'],['event','予定'],['entry','記録'],['todo','ToDo'],['habit','Progress']],cnt=t=>t==='all'?all.length:all.filter(x=>x.type===t).length;
+      if(srchF!=='all'&&!cnt(srchF))srchF='all';
+      $('#sr-f',s).innerHTML=q?types.filter(([t])=>t==='all'||cnt(t)).map(([t,l])=>`<button type="button" class="tf${srchF===t?' is-on':''}" role="radio" aria-checked="${srchF===t}" data-srf="${t}">${l}<span class="num">${cnt(t)}</span></button>`).join(''):'';
+      const list=all.filter(x=>srchF==='all'||x.type===srchF);
+      if(!q){$('#sr-res',s).innerHTML=`<p class="sr-empty">言葉を入れると、予定・記録・ToDo・Progressをまとめて探します。<br>ひらがなとカタカナ、全角と半角は区別しません。</p>`;return}
+      if(!list.length){$('#sr-res',s).innerHTML=`<p class="sr-empty">「${esc(srchQ.trim())}」に一致するものはありません。</p>`;return}
+      $('#sr-res',s).innerHTML=list.slice(0,150).map(x=>{const d=x.date?parse(x.date):null;
+        return `<button type="button" class="sr-item" data-srt="${x.type}" data-sri="${x.id}"><span class="sr-date num">${d?`${d.getFullYear()!==parse(today()).getFullYear()?d.getFullYear()+'/':''}${d.getMonth()+1}/${d.getDate()}<small>${DOW[d.getDay()]}</small>`:'—'}</span>
+          <span class="sr-main"><span class="sr-tags"><span class="sr-tag ${x.cls||x.type}">${x.label}</span>${x.meta?`<small>${esc(x.meta)}</small>`:''}</span><b>${hlText(x.title||'（タイトルなし）',q)}</b>${x.sub?`<small class="sr-sub">${hlText(x.sub,q)}</small>`:''}</span></button>`}).join('')+(list.length>150?`<p class="sr-empty">ほか${list.length-150}件。言葉を足して絞り込んでください。</p>`:'')};
+    let tm=0;inp.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(draw,120)});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();inp.blur()}});
+    $('#sr-clear',s).onclick=()=>{inp.value='';srchF='all';draw();inp.focus()};
+    $('#sr-f',s).addEventListener('click',e=>{const b=e.target.closest('[data-srf]');if(!b)return;srchF=b.dataset.srf;draw()});
+    $('#sr-res',s).addEventListener('click',e=>{const b=e.target.closest('[data-srt]');if(!b)return;const t=b.dataset.srt,id=b.dataset.sri;srchBack=true;
+      if(t==='event')openEventActions(id);else if(t==='entry'){const en=state.entries.find(x=>x.id===id);if(en)openEntryForm(en.kind,en)}else if(t==='todo')openTodoActions(id);else if(t==='habit')openHabDetail(id)});
+    draw();
+  });
+}
+
 /* 左右スワイプ：日課｜（スマホはスケジュール｜記録）｜ToDo を地続きにめくる */
 const PAGES=['habit','day','rem','report'],pagesEl=$('#pages'),appEl=$('.app');
 function noSwipeAt(el){
@@ -2363,6 +2433,7 @@ function setPage(p,swiped){
   state.page=p;document.documentElement.dataset.page=p;
   [['navHab','habit'],['navDay','day'],['navRem','rem'],['navRep','report']].forEach(([id,v])=>{const b=$('#'+id),on=v===p;b.classList.toggle('is-on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   renderHeader();
+  {const na=$('#navAdd'),sr=p==='report';na.innerHTML=icon(sr?'search':'plus');na.setAttribute('aria-label',sr?'検索':'追加');na.classList.toggle('is-search',sr)}
   const pi=PAGES.indexOf(p);
   if(pi<0||PAGES.indexOf(prev)<0){$$('.pg').forEach(x=>{x.classList.toggle('is-cur',x.dataset.pg===p);x.classList.remove('peek');x.style.removeProperty('--py')});if(pi>=0){pagesEl.classList.add('dragging');pagesEl.style.setProperty('--pi',pi);pagesEl.style.setProperty('--pdx','0px');pagesEl.offsetWidth;pagesEl.classList.remove('dragging')}window.scrollTo(0,0);return}
   const o=$(`.pg[data-pg="${prev}"]`),n=$(`.pg[data-pg="${p}"]`);
@@ -2382,7 +2453,7 @@ $('#navRem').onclick=()=>setPage('rem');
 $('#navHab').onclick=()=>setPage('habit');
 $('#navRep').onclick=()=>setPage('report');
 $('#navRep').innerHTML=icon('report');
-$('#navAdd').onclick=()=>{if(state.page==='rem')return openReminderForm();if(state.page==='habit')return openHabitForm();if(window.innerWidth<600)return main.dataset.show==='rec'?openEntryChooser():openEventForm();openAddChooser()};
+$('#navAdd').onclick=()=>{if(state.page==='report')return openSearch();if(state.page==='rem')return openReminderForm();if(state.page==='habit')return openHabitForm();if(window.innerWidth<600)return main.dataset.show==='rec'?openEntryChooser():openEventForm();openAddChooser()};
 $('#habList').addEventListener('click',e=>{const t=e.target.closest('[data-hview],[data-hnav],[data-hact],[data-hnum],[data-hab],[data-hadd]');if(!t)return;const ds=t.dataset;
   if(ds.hadd!==undefined){openHabitForm(null,ds.hadd||'routine');return}
   if(ds.hview){state.habView=ds.hview;renderHabits();return}
